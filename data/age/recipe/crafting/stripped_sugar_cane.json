@@ -17,7 +17,8 @@
             "minecraft:consumable": {
                 "animation":"eat",
                 "consume_seconds": 5
-            }
+            },
+            "minecraft:item_model": "age:stripped_sugar_cane"
         },
         "count": 3
     }

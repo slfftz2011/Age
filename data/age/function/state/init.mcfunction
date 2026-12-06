@@ -49,7 +49,8 @@ scoreboard objectives add temperature.tmp dummy
 scoreboard objectives add temperature_resistance dummy
 
 # 口渴值
-scoreboard objectives add thirst_timer dummy
+scoreboard objectives add thirst_counter dummy
+scoreboard objectives add hydrate_timer dummy
 scoreboard objectives add thirst_buff_timer dummy
 
 

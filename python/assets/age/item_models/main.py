@@ -135,7 +135,12 @@ def main():
     parser.add_argument("--force", action="store_true", help="覆盖已存在的文件")
     parser.add_argument("--dry-run", action="store_true", help="只显示，不写入")
     parser.add_argument("--no-items", action="store_true", help="不生成 items/ 定义文件")
+    parser.add_argument(
+        "--exclude", action="append", default=[], nargs="+", metavar="PATTERN",
+        help="glob 匹配纹理路径；命中的纹理【不生成 items 定义】（模型照常生成）；可多次指定",
+    )
     args = parser.parse_args()
+    exclude_globs = flatten(args.exclude)
 
     handheld_dirs = list(args.handheld_dir)
     generated_dirs = list(args.generated_dir)
@@ -230,7 +235,16 @@ def main():
                 created_models += 1
 
         if not args.no_items:
-            if item_file.exists() and not args.force:
+            excluded = any(
+                fnmatch.fnmatch(tex_path, pat)
+                or fnmatch.fnmatch(tex_path.split("/")[-1], pat)
+                for pat in exclude_globs
+            )
+
+            if excluded:
+                if args.dry_run:
+                    print(f"[DRY] 跳过 items（exclude）: {tex_path}")
+            elif item_file.exists() and not args.force:
                 skipped_items += 1
                 if args.dry_run:
                     print(f"[DRY] 跳过（已存在）: {item_file.relative_to(resource_root)}")

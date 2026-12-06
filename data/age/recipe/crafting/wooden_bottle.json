@@ -1,0 +1,20 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "category": "misc",
+    "key": {
+      "/": "minecraft:stick",
+      "#": "#minecraft:planks"
+    },
+    "pattern": [
+      "/ /",
+      " # "
+    ],
+    "result": {
+      "count": 1,
+      "id": "minecraft:glass_bottle",
+      "components": {
+        "minecraft:item_name": {"text":"木碟","italic":false}, 
+        "minecraft:item_model": "age:wooden_bottle",
+        "minecraft:custom_data": {"special": 0, "from": "old_stone_age"}}
+    }
+  }

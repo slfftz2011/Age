@@ -6,11 +6,11 @@
 
 # 计时器
 scoreboard players add a time 1
-execute if score a time matches 1200.. positioned over world_surface positioned 0 0 0 run function age:updata/time
+execute if score a time matches 1200.. positioned over world_surface positioned 0 0 0 run function age:update/time
 
 
 # 新玩家加入
-function age:updata/new
+function age:update/new
 
 
 # Bossbar
@@ -62,24 +62,28 @@ scoreboard players set @a[team=modern_age] age 14
 
 
 # 时代晋升
-execute if score old_stone_age stage matches 2900.. run function age:updata/old_stone
-execute if score mid_stone_age stage matches 600.. run function age:updata/mid_stone
-execute if score new_stone_age stage matches 1000.. run function age:updata/new_stone
-execute if score copper_age stage matches 250.. run function age:updata/copper
-execute if score bronze_age stage matches 1600.. run function age:updata/bronze
-execute if score pre_iron_age stage matches 560.. run function age:updata/pre_iron
-execute if score mid_iron_age stage matches 800.. run function age:updata/mid_iron
-execute if score late_iron_age stage matches 7200.. run function age:updata/late_iron
-execute if score steam_age stage matches 400.. run function age:updata/steam
-execute if score steam_age_2 stage matches 280.. run function age:updata/steam_2
-execute if score steam_age_3 stage matches 800.. run function age:updata/steam_3
-execute if score steam_age_4 stage matches 1280.. run function age:updata/steam_4
-execute if score steam_age_5 stage matches 5120.. run function age:updata/steam_5
+execute if score old_stone_age stage matches 2900.. run function age:update/old_stone
+execute if score mid_stone_age stage matches 600.. run function age:update/mid_stone
+execute if score new_stone_age stage matches 1000.. run function age:update/new_stone
+execute if score copper_age stage matches 250.. run function age:update/copper
+execute if score bronze_age stage matches 1600.. run function age:update/bronze
+execute if score pre_iron_age stage matches 560.. run function age:update/pre_iron
+execute if score mid_iron_age stage matches 800.. run function age:update/mid_iron
+execute if score late_iron_age stage matches 7200.. run function age:update/late_iron
+execute if score steam_age stage matches 400.. run function age:update/steam
+execute if score steam_age_2 stage matches 280.. run function age:update/steam_2
+execute if score steam_age_3 stage matches 800.. run function age:update/steam_3
+execute if score steam_age_4 stage matches 1280.. run function age:update/steam_4
+execute if score steam_age_5 stage matches 5120.. run function age:update/steam_5
 
 
 # 物品替换
 execute as @a run clear @s minecraft:echo_shard[!minecraft:custom_data={"from": "old_stone_age", "special": 0b}]
-execute as @a[team=old_stone_age] if items entity @s container.* flint[custom_data={special:1b,from:"old_stone_age"}] run function age:convert/flint
+execute as @a if items entity @s container.* flint[custom_data={special:1b,from:"old_stone_age"}] run function age:convert/flint
+execute as @a if items entity @s container.* potion[!custom_data={water:1b},potion_contents={potion:thick}] run function age:convert/purified_water
+execute as @a if items entity @s container.* potion[!custom_data={water:1b},potion_contents={potion:mundane}] run function age:convert/clear_water
+execute as @a if items entity @s container.* potion[!custom_data={water:1b},potion_contents={potion:water}] run function age:convert/wasted_water
+
 execute as @a[team=old_stone_age] if items entity @s weapon.mainhand stone_axe[!custom_data={special:0b,from:"old_stone_age"}] run loot replace entity @s weapon.mainhand loot age:chopper
 execute as @a[team=old_stone_age] if items entity @s weapon.mainhand stone_sword[!custom_data={special:0b,from:"old_stone_age"}] run loot replace entity @s weapon.mainhand loot age:scraper
 execute as @a[team=old_stone_age] if items entity @s weapon.mainhand stone_shovel[!custom_data={special:0b,from:"old_stone_age"}] run loot replace entity @s weapon.mainhand loot age:engraver
@@ -119,7 +123,7 @@ execute as @a[team=old_stone_age] run function age:bplock/old_stone_age
 kill @e[type=item,nbt={Item:{id:"minecraft:barrier"}}]
 
 # 状态更新
-execute as @a run function age:state/updata
+execute as @a run function age:state/update
 
 scoreboard players add #state time 1
 execute if score #state time matches 32.. run function age:state/show
