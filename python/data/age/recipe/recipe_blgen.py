@@ -1,9 +1,38 @@
+"""
+根据物品白名单和原版配方文件生成配方白名单。
+
+用法示例:
+    # 基础用法
+    python recipe_whitelist.py -r recipes.json -f ./recipes -w items.json
+
+    # 带额外白名单 + 黑名单 + 生成 mcfunction
+    python recipe_whitelist.py \
+        -r recipes.json -f ./recipes -w items.json \
+        -ew extra_whitelist.json \
+        -b blacklist.json \
+        -g -ob take_banned_recipes.mcfunction \
+        --verbose
+
+工作流程:
+    1. 加载原版配方 ID 列表、物品白名单、额外白名单、黑名单
+    2. 遍历每个配方文件，提取输入/输出物品
+    3. 按优先级评估：
+       a. 黑名单配方         → 强制排除
+       b. 额外白名单配方     → 强制包含（跳过常规检查）
+       c. 染色配方           → 特殊处理
+       d. 普通配方           → 输入和输出都在白名单中才加入
+    4. 输出配方白名单 JSON
+    5. 可选：生成黑名单函数（/recipe take 命令）
+"""
 import json
 import argparse
 from pathlib import Path
 from typing import Set, List, Union, Optional
 
-# ---------- 工具函数 ----------
+
+# =============================================================================
+# 一、工具函数
+# =============================================================================
 
 def get_item_id(item_obj: Union[str, dict]) -> str:
     """从配方解析中提取物品 ID（或标签 ID）。"""
@@ -17,6 +46,7 @@ def get_item_id(item_obj: Union[str, dict]) -> str:
         if "tag" in item_obj:
             return f"#{item_obj['tag']}"
     raise ValueError(f"无法解析物品: {item_obj}")
+
 
 def get_ingredients(recipe_data: dict) -> List[str]:
     """从配方数据中提取所有输入物品的 ID（包括标签）。"""
@@ -48,6 +78,7 @@ def get_ingredients(recipe_data: dict) -> List[str]:
             ingredients.append(get_item_id(ing))
     return ingredients
 
+
 def get_output_item(recipe_data: dict) -> Optional[str]:
     """提取输出物品的基础 ID（不带颜色/NBT）。"""
     result = recipe_data.get("result")
@@ -62,17 +93,20 @@ def get_output_item(recipe_data: dict) -> Optional[str]:
             return result["item"]
     return None
 
+
 def get_recipe_type(recipe_data: dict) -> str:
     """获取配方类型。"""
     return recipe_data.get("type", "")
 
+
 def normalize_id(item_id: str) -> str:
-    """标准化物品 ID：确保有命名空间（默认为 minecraft:）"""
+    """标准化物品 ID：确保有命名空间（默认为 minecraft:）。标签以 # 开头，不处理。"""
     if item_id.startswith("#"):
         return item_id
     if ":" not in item_id:
         return f"minecraft:{item_id}"
     return item_id
+
 
 def load_list_file(file_path: str) -> Set[str]:
     """加载 JSON 列表或标签文件，返回标准化后的集合。"""
@@ -85,13 +119,14 @@ def load_list_file(file_path: str) -> Set[str]:
     else:
         raise ValueError(f"文件格式错误: {file_path}")
 
+
 def is_dye_recipe(recipe_data: dict) -> bool:
     """判断是否为染色配方（armor_dye）。"""
     return get_recipe_type(recipe_data) == "minecraft:crafting_special_armordye"
 
+
 def get_dye_result_items() -> Set[str]:
     """返回染色配方可能输出的物品列表（所有可染色的盔甲）。"""
-    # 所有可染色盔甲的基础 ID
     return {
         "minecraft:leather_helmet",
         "minecraft:leather_chestplate",
@@ -101,67 +136,169 @@ def get_dye_result_items() -> Set[str]:
         "minecraft:shulker_box",
     }
 
-# ---------- 主处理 ----------
+
+# =============================================================================
+# 二、配方评估
+# =============================================================================
+
+# 表示「应当加入白名单」的评估结果
+INCLUDED_RESULTS = {"included", "extra_whitelist"}
+
+
+def evaluate_recipe(
+    recipe_id: str,
+    recipe_data: dict,
+    whitelist_items: Set[str],
+    blacklist_recipes: Set[str],
+    extra_whitelist: Set[str],
+    dye_whitelist: Set[str],
+) -> str:
+    """
+    评估单个配方，返回状态字符串。
+
+    优先级（从高到低）:
+        1. blacklist              → 黑名单，强制排除（安全否决权）
+        2. extra_whitelist        → 额外白名单，强制包含（跳过常规检查）
+        3. input_not_whitelisted  → 有输入不在白名单
+        4. output_not_whitelisted → 输出不在白名单
+        5. no_output              → 配方无输出
+        6. included               → 通过所有检查，正常加入
+
+    染色配方（armor_dye）特殊处理:
+        - 输入（盔甲+染料）必须都在白名单中
+        - 任一可染色盔甲在白名单中即可（染后的盔甲基础 ID 由游戏决定）
+    """
+    # 1. 黑名单优先（安全否决权）
+    if recipe_id in blacklist_recipes:
+        return "blacklist"
+
+    # 2. 额外白名单强制包含
+    if recipe_id in extra_whitelist:
+        return "extra_whitelist"
+
+    # 3. 染色配方特殊处理
+    if is_dye_recipe(recipe_data):
+        ingredients = get_ingredients(recipe_data)
+        if not all(ing in whitelist_items for ing in ingredients):
+            return "input_not_whitelisted"
+        if not any(item in whitelist_items for item in dye_whitelist):
+            return "output_not_whitelisted"
+        return "included"
+
+    # 4. 普通配方
+    ingredients = get_ingredients(recipe_data)
+    output = get_output_item(recipe_data)
+
+    if output is None:
+        return "no_output"
+
+    output = normalize_id(output)
+    if not all(ing in whitelist_items for ing in ingredients):
+        return "input_not_whitelisted"
+    if output not in whitelist_items:
+        return "output_not_whitelisted"
+
+    return "included"
+
+
+# =============================================================================
+# 三、主流程
+# =============================================================================
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="根据物品白名单和原版配方文件生成配方白名单",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="""
+示例:
+  python recipe_whitelist.py -r recipes.json -f ./recipes -w items.json
+  python recipe_whitelist.py -r recipes.json -f ./recipes -w items.json -ew extra.json -b ban.json -g
+        """,
+    )
+    # 必需参数
+    parser.add_argument("-r", "--recipe-list", required=True,
+                        help="原版配方 ID 列表文件 (JSON 数组)")
+    parser.add_argument("-f", "--recipes-folder", required=True,
+                        help="原版配方文件夹路径")
+    parser.add_argument("-w", "--whitelist-items", required=True,
+                        help="白名单物品列表文件")
+
+    # 过滤参数
+    parser.add_argument("-ew", "--extra-whitelist", default=None,
+                        help="额外白名单配方列表文件（强制包含，优先于常规检查）")
+    parser.add_argument("-b", "--blacklist-recipes", default=None,
+                        help="黑名单配方列表文件（强制排除，优先级最高）")
+
+    # 输出参数
+    parser.add_argument("-o", "--output-whitelist", default="recipe_whitelist.json",
+                        help="输出配方白名单文件（默认: recipe_whitelist.json）")
+    parser.add_argument("-g", "--gen-blacklist", action="store_true",
+                        help="是否生成黑名单函数")
+    parser.add_argument("-ob", "--output-blacklist", default="take_banned_recipes.mcfunction",
+                        help="黑名单函数输出文件（默认: take_banned_recipes.mcfunction）")
+
+    # 调试
+    parser.add_argument("--verbose", action="store_true",
+                        help="显示详细排除信息")
+
+    return parser.parse_args()
+
 
 def main():
-    parser = argparse.ArgumentParser(description='根据物品白名单和原版配方文件生成配方白名单')
-    parser.add_argument('-r', '--recipe-list', required=True,
-                        help='原版配方ID列表文件 (JSON数组)')
-    parser.add_argument('-f', '--recipes-folder', required=True,
-                        help='原版配方文件夹路径')
-    parser.add_argument('-w', '--whitelist-items', required=True,
-                        help='白名单物品列表文件')
-    parser.add_argument('-b', '--blacklist-recipes', default=None,
-                        help='额外黑名单配方列表文件')
-    parser.add_argument('-o', '--output-whitelist', default='recipe_whitelist.json',
-                        help='输出配方白名单文件')
-    parser.add_argument('-g', '--gen-blacklist', action='store_true',
-                        help='是否生成黑名单函数')
-    parser.add_argument('-ob', '--output-blacklist', default='take_banned_recipes.mcfunction',
-                        help='黑名单函数输出文件')
-    parser.add_argument('--verbose', action='store_true',
-                        help='显示详细排除信息')
-    args = parser.parse_args()
+    args = parse_args()
 
-    # 加载数据
+    # ---------- 3.1 加载输入数据 ----------
     all_recipe_ids = load_list_file(args.recipe_list)
     whitelist_items = load_list_file(args.whitelist_items)
-    blacklist_recipes = set()
-    if args.blacklist_recipes:
-        try:
-            blacklist_recipes = load_list_file(args.blacklist_recipes)
-        except FileNotFoundError:
-            print(f"警告：黑名单文件 {args.blacklist_recipes} 不存在")
 
-    print(f"总配方数: {len(all_recipe_ids)}")
+    blacklist_recipes = _safe_load_optional(args.blacklist_recipes, "黑名单")
+    extra_whitelist = _safe_load_optional(args.extra_whitelist, "额外白名单")
+
+    print(f"原版配方数: {len(all_recipe_ids)}")
     print(f"白名单物品/标签数: {len(whitelist_items)}")
-    print(f"额外黑名单配方数: {len(blacklist_recipes)}")
+    print(f"额外白名单配方数: {len(extra_whitelist)}")
+    print(f"黑名单配方数: {len(blacklist_recipes)}")
 
-    # 统计
-    skipped_input = []
-    skipped_output = []
-    skipped_blacklist = []
-    skipped_no_output = []
-    skipped_not_found = []
-    recipe_whitelist = set()
-    dye_whitelist = get_dye_result_items()
+    # 冲突检测：同时出现在额外白名单和黑名单中的配方
+    conflicts = extra_whitelist & blacklist_recipes
+    if conflicts:
+        print(f"\n⚠️ 警告：{len(conflicts)} 个配方同时在额外白名单和黑名单中（黑名单优先）:")
+        for r in sorted(conflicts):
+            print(f"   - {r}")
 
+    # 额外白名单中不在原版配方列表的配方（仍会强制包含）
+    missing_extra = extra_whitelist - all_recipe_ids - blacklist_recipes
+    if missing_extra:
+        print(f"\n⚠️ 额外白名单中有 {len(missing_extra)} 个配方不在原版配方列表中，将强制包含:")
+        for r in sorted(missing_extra):
+            print(f"   - {r}")
+
+    # ---------- 3.2 遍历配方并评估 ----------
     recipes_folder_path = Path(args.recipes_folder)
     if not recipes_folder_path.exists():
         print(f"错误：配方文件夹 {args.recipes_folder} 不存在")
         return
 
+    recipe_whitelist: Set[str] = set()
+    dye_whitelist = get_dye_result_items()
+
+    # 统计计数器
+    stats = {
+        "extra_whitelist": [],       # 额外白名单强制包含
+        "blacklist": [],
+        "input_not_whitelisted": [],
+        "output_not_whitelisted": [],
+        "no_output": [],
+        "not_found": [],
+    }
+
     for recipe_id in all_recipe_ids:
         # 定位配方文件
-        if ":" in recipe_id:
-            namespace, path = recipe_id.split(":", 1)
-        else:
-            namespace = "minecraft"
-            path = recipe_id
+        namespace, path = _split_recipe_id(recipe_id)
         recipe_file = recipes_folder_path / namespace / f"{path}.json"
 
         if not recipe_file.exists():
-            skipped_not_found.append(recipe_id)
+            stats["not_found"].append(recipe_id)
             continue
 
         try:
@@ -171,84 +308,94 @@ def main():
             print(f"警告：无法解析 {recipe_file}: {e}")
             continue
 
-        # 特殊处理：染色配方（armor_dye）
-        if is_dye_recipe(recipe_data):
-            # 染色配方的输入是盔甲+染料，输出是染色后的盔甲
-            # 只要输出（任意染色盔甲）在白名单中，且输入（盔甲+染料）在白名单中
-            ingredients = get_ingredients(recipe_data)
-            # 检查输入是否在白名单中
-            all_input_ok = all(ing in whitelist_items for ing in ingredients)
-            # 检查输出是否在白名单中（染色盔甲的基础ID）
-            if all_input_ok:
-                # 检查是否有任何一个染色输出在白名单中
-                dye_output_ok = any(item in whitelist_items for item in dye_whitelist)
-                if dye_output_ok and recipe_id not in blacklist_recipes:
-                    recipe_whitelist.add(recipe_id)
-                else:
-                    if not dye_output_ok:
-                        skipped_output.append(recipe_id)
-                    elif recipe_id in blacklist_recipes:
-                        skipped_blacklist.append(recipe_id)
-            else:
-                skipped_input.append(recipe_id)
-            continue
+        result = evaluate_recipe(
+            recipe_id, recipe_data, whitelist_items,
+            blacklist_recipes, extra_whitelist, dye_whitelist,
+        )
 
-        # 普通配方处理
-        ingredients = get_ingredients(recipe_data)
-        output = get_output_item(recipe_data)
-
-        if output is None:
-            skipped_no_output.append(recipe_id)
-            continue
-
-        output = normalize_id(output)
-        all_input_ok = all(ing in whitelist_items for ing in ingredients)
-        output_ok = (output in whitelist_items)
-        in_blacklist = (recipe_id in blacklist_recipes)
-
-        if all_input_ok and output_ok and not in_blacklist:
+        if result in INCLUDED_RESULTS:
             recipe_whitelist.add(recipe_id)
+            if result == "extra_whitelist":
+                stats["extra_whitelist"].append(recipe_id)
         else:
-            if not all_input_ok:
-                skipped_input.append(recipe_id)
-            elif not output_ok:
-                skipped_output.append(recipe_id)
-            elif in_blacklist:
-                skipped_blacklist.append(recipe_id)
+            stats[result].append(recipe_id)
 
-    # 输出统计
-    print(f"\n📊 统计结果:")
-    print(f"  ✅ 白名单配方: {len(recipe_whitelist)}")
-    print(f"  ❌ 因输入不在白名单跳过: {len(skipped_input)}")
-    print(f"  ❌ 因输出不在白名单跳过: {len(skipped_output)}")
-    print(f"  ❌ 因黑名单跳过: {len(skipped_blacklist)}")
-    print(f"  ⚠️ 无输出: {len(skipped_no_output)}")
-    print(f"  ⚠️ 配方文件不存在: {len(skipped_not_found)}")
+    # 强制添加额外白名单中不在原版列表的配方
+    recipe_whitelist.update(missing_extra)
 
-    if args.verbose:
-        if skipped_input:
-            print(f"\n输入不在白名单的配方示例: {skipped_input[:10]}")
-        if skipped_output:
-            print(f"输出不在白名单的配方示例: {skipped_output[:10]}")
-        if skipped_blacklist:
-            print(f"黑名单配方示例: {skipped_blacklist[:10]}")
+    # ---------- 3.3 输出统计 ----------
+    _print_stats(recipe_whitelist, stats, args.verbose)
 
-    # 输出配方白名单
-    with open(args.output_whitelist, 'w', encoding='utf-8') as f:
-        json.dump(sorted(recipe_whitelist), f, indent=2, ensure_ascii=False)
-    print(f"\n✅ 配方白名单已保存至 {args.output_whitelist}")
+    # ---------- 3.4 输出结果 ----------
+    _write_whitelist(args.output_whitelist, recipe_whitelist)
 
-    # 生成黑名单函数
     if args.gen_blacklist:
-        banned = sorted(all_recipe_ids - recipe_whitelist)
-        with open(args.output_blacklist, 'w', encoding='utf-8') as f:
-            f.write('# 黑名单配方锁定（由脚本生成）\n')
-            f.write(f'# 总数: {len(banned)}\n')
-            for recipe_id in banned:
-                f.write(f'recipe take @s {recipe_id}\n')
-        print(f"✅ 黑名单函数已生成 {args.output_blacklist}")
+        _write_blacklist(args.output_blacklist, all_recipe_ids - recipe_whitelist)
+
+
+# =============================================================================
+# 四、辅助函数
+# =============================================================================
+
+def _safe_load_optional(file_path: Optional[str], name: str) -> Set[str]:
+    """安全加载可选文件，不存在时返回空集合。"""
+    if not file_path:
+        return set()
+    try:
+        return load_list_file(file_path)
+    except FileNotFoundError:
+        print(f"警告：{name}文件 {file_path} 不存在，已忽略")
+        return set()
+
+
+def _split_recipe_id(recipe_id: str) -> tuple:
+    """拆分配方 ID 为 (命名空间, 路径)。"""
+    if ":" in recipe_id:
+        return recipe_id.split(":", 1)
+    return "minecraft", recipe_id
+
+
+def _print_stats(recipe_whitelist: Set[str], stats: dict, verbose: bool):
+    """打印统计结果。"""
+    print("\n📊 统计结果:")
+    print(f"  ✅ 白名单配方: {len(recipe_whitelist)}")
+    if stats["extra_whitelist"]:
+        print(f"     （其中额外白名单强制包含: {len(stats['extra_whitelist'])}）")
+    print(f"  ❌ 因输入不在白名单跳过: {len(stats['input_not_whitelisted'])}")
+    print(f"  ❌ 因输出不在白名单跳过: {len(stats['output_not_whitelisted'])}")
+    print(f"  ❌ 因黑名单跳过: {len(stats['blacklist'])}")
+    print(f"  ⚠️ 无输出: {len(stats['no_output'])}")
+    print(f"  ⚠️ 配方文件不存在: {len(stats['not_found'])}")
+
+    if verbose:
+        labels = {
+            "input_not_whitelisted": "输入不在白名单的配方示例",
+            "output_not_whitelisted": "输出不在白名单的配方示例",
+            "blacklist": "黑名单配方示例",
+            "no_output": "无输出的配方示例",
+            "not_found": "配方文件不存在的示例",
+        }
+        for key, label in labels.items():
+            if stats[key]:
+                print(f"\n{label}: {stats[key][:10]}")
+
+
+def _write_whitelist(output_path: str, recipe_whitelist: Set[str]):
+    """写出配方白名单 JSON。"""
+    with open(output_path, 'w', encoding='utf-8') as f:
+        json.dump(sorted(recipe_whitelist), f, indent=2, ensure_ascii=False)
+    print(f"\n✅ 配方白名单已保存至 {output_path}")
+
+
+def _write_blacklist(output_path: str, banned: Set[str]):
+    """生成黑名单 mcfunction。"""
+    with open(output_path, 'w', encoding='utf-8') as f:
+        f.write("# 黑名单配方锁定（由脚本生成）\n")
+        f.write(f"# 总数: {len(banned)}\n")
+        for recipe_id in sorted(banned):
+            f.write(f"recipe take @s {recipe_id}\n")
+    print(f"✅ 黑名单函数已生成 {output_path}")
+
 
 if __name__ == "__main__":
     main()
-    
-# python python/recipe/recipe_blgen.py -r python/recipe/recipes.json -f python/recipe/recipes -w tags/item/allow/old_stone_age.json -b python/recipe/extra.json -o python/recipe/allow_recipes.json -g -ob function/recipe_take/old_stone_age.mcfunction

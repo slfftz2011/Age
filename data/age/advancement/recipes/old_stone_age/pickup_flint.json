@@ -11,7 +11,19 @@
   },
   "rewards": {
     "recipes": [
-        "age:crafting/chipped_stone_tool"
+        "age:crafting/chipped_stone_tool",
+        "minecraft:acacia_planks",
+        "minecraft:bamboo_planks",
+        "minecraft:birch_planks",
+        "minecraft:cherry_planks",
+        "minecraft:crimson_planks",
+        "minecraft:dark_oak_planks",
+        "minecraft:jungle_planks",
+        "minecraft:mangrove_planks",
+        "minecraft:oak_planks",
+        "minecraft:pale_oak_planks",
+        "minecraft:spruce_planks",
+        "minecraft:warped_planks"
     ]
   }
 }

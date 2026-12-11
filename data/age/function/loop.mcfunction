@@ -83,6 +83,7 @@ execute as @a if items entity @s container.* flint[custom_data={special:1b,from:
 execute as @a if items entity @s container.* potion[!custom_data={water:1b},potion_contents={potion:thick}] run function age:convert/purified_water
 execute as @a if items entity @s container.* potion[!custom_data={water:1b},potion_contents={potion:mundane}] run function age:convert/clear_water
 execute as @a if items entity @s container.* potion[!custom_data={water:1b},potion_contents={potion:water}] run function age:convert/wasted_water
+execute as @a if items entity @s container.* minecraft:glass_bottle[!item_model="age:wooden_bottle"] run function age:convert/bottle
 
 execute as @a[team=old_stone_age] if items entity @s weapon.mainhand stone_axe[!custom_data={special:0b,from:"old_stone_age"}] run loot replace entity @s weapon.mainhand loot age:chopper
 execute as @a[team=old_stone_age] if items entity @s weapon.mainhand stone_sword[!custom_data={special:0b,from:"old_stone_age"}] run loot replace entity @s weapon.mainhand loot age:scraper

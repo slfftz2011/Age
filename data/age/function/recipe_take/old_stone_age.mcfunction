@@ -1,5 +1,5 @@
 # 黑名单配方锁定（由脚本生成）
-# 总数: 1445
+# 总数: 1431
 recipe take @s minecraft:acacia_boat
 recipe take @s minecraft:acacia_button
 recipe take @s minecraft:acacia_chest_boat
@@ -7,7 +7,6 @@ recipe take @s minecraft:acacia_door
 recipe take @s minecraft:acacia_fence
 recipe take @s minecraft:acacia_fence_gate
 recipe take @s minecraft:acacia_hanging_sign
-recipe take @s minecraft:acacia_planks
 recipe take @s minecraft:acacia_pressure_plate
 recipe take @s minecraft:acacia_shelf
 recipe take @s minecraft:acacia_sign
@@ -39,7 +38,6 @@ recipe take @s minecraft:bamboo_hanging_sign
 recipe take @s minecraft:bamboo_mosaic
 recipe take @s minecraft:bamboo_mosaic_slab
 recipe take @s minecraft:bamboo_mosaic_stairs
-recipe take @s minecraft:bamboo_planks
 recipe take @s minecraft:bamboo_pressure_plate
 recipe take @s minecraft:bamboo_raft
 recipe take @s minecraft:bamboo_shelf
@@ -59,7 +57,6 @@ recipe take @s minecraft:birch_door
 recipe take @s minecraft:birch_fence
 recipe take @s minecraft:birch_fence_gate
 recipe take @s minecraft:birch_hanging_sign
-recipe take @s minecraft:birch_planks
 recipe take @s minecraft:birch_pressure_plate
 recipe take @s minecraft:birch_shelf
 recipe take @s minecraft:birch_sign
@@ -159,7 +156,6 @@ recipe take @s minecraft:cherry_door
 recipe take @s minecraft:cherry_fence
 recipe take @s minecraft:cherry_fence_gate
 recipe take @s minecraft:cherry_hanging_sign
-recipe take @s minecraft:cherry_planks
 recipe take @s minecraft:cherry_pressure_plate
 recipe take @s minecraft:cherry_shelf
 recipe take @s minecraft:cherry_sign
@@ -291,7 +287,6 @@ recipe take @s minecraft:crimson_fence
 recipe take @s minecraft:crimson_fence_gate
 recipe take @s minecraft:crimson_hanging_sign
 recipe take @s minecraft:crimson_hyphae
-recipe take @s minecraft:crimson_planks
 recipe take @s minecraft:crimson_pressure_plate
 recipe take @s minecraft:crimson_shelf
 recipe take @s minecraft:crimson_sign
@@ -339,7 +334,6 @@ recipe take @s minecraft:dark_oak_door
 recipe take @s minecraft:dark_oak_fence
 recipe take @s minecraft:dark_oak_fence_gate
 recipe take @s minecraft:dark_oak_hanging_sign
-recipe take @s minecraft:dark_oak_planks
 recipe take @s minecraft:dark_oak_pressure_plate
 recipe take @s minecraft:dark_oak_shelf
 recipe take @s minecraft:dark_oak_sign
@@ -651,7 +645,6 @@ recipe take @s minecraft:jungle_door
 recipe take @s minecraft:jungle_fence
 recipe take @s minecraft:jungle_fence_gate
 recipe take @s minecraft:jungle_hanging_sign
-recipe take @s minecraft:jungle_planks
 recipe take @s minecraft:jungle_pressure_plate
 recipe take @s minecraft:jungle_shelf
 recipe take @s minecraft:jungle_sign
@@ -756,7 +749,6 @@ recipe take @s minecraft:mangrove_door
 recipe take @s minecraft:mangrove_fence
 recipe take @s minecraft:mangrove_fence_gate
 recipe take @s minecraft:mangrove_hanging_sign
-recipe take @s minecraft:mangrove_planks
 recipe take @s minecraft:mangrove_pressure_plate
 recipe take @s minecraft:mangrove_shelf
 recipe take @s minecraft:mangrove_sign
@@ -767,7 +759,6 @@ recipe take @s minecraft:mangrove_wood
 recipe take @s minecraft:map
 recipe take @s minecraft:map_cloning
 recipe take @s minecraft:map_extending
-recipe take @s minecraft:melon_seeds
 recipe take @s minecraft:minecart
 recipe take @s minecraft:mojang_banner_pattern
 recipe take @s minecraft:mossy_cobblestone_from_vine
@@ -828,7 +819,6 @@ recipe take @s minecraft:oak_door
 recipe take @s minecraft:oak_fence
 recipe take @s minecraft:oak_fence_gate
 recipe take @s minecraft:oak_hanging_sign
-recipe take @s minecraft:oak_planks
 recipe take @s minecraft:oak_pressure_plate
 recipe take @s minecraft:oak_shelf
 recipe take @s minecraft:oak_sign
@@ -878,7 +868,6 @@ recipe take @s minecraft:pale_oak_door
 recipe take @s minecraft:pale_oak_fence
 recipe take @s minecraft:pale_oak_fence_gate
 recipe take @s minecraft:pale_oak_hanging_sign
-recipe take @s minecraft:pale_oak_planks
 recipe take @s minecraft:pale_oak_pressure_plate
 recipe take @s minecraft:pale_oak_shelf
 recipe take @s minecraft:pale_oak_sign
@@ -996,7 +985,6 @@ recipe take @s minecraft:prismarine_stairs_from_prismarine_stonecutting
 recipe take @s minecraft:prismarine_wall
 recipe take @s minecraft:prismarine_wall_from_prismarine_stonecutting
 recipe take @s minecraft:pumpkin_pie
-recipe take @s minecraft:pumpkin_seeds
 recipe take @s minecraft:purple_banner
 recipe take @s minecraft:purple_bed
 recipe take @s minecraft:purple_bundle
@@ -1155,7 +1143,6 @@ recipe take @s minecraft:spruce_door
 recipe take @s minecraft:spruce_fence
 recipe take @s minecraft:spruce_fence_gate
 recipe take @s minecraft:spruce_hanging_sign
-recipe take @s minecraft:spruce_planks
 recipe take @s minecraft:spruce_pressure_plate
 recipe take @s minecraft:spruce_shelf
 recipe take @s minecraft:spruce_sign
@@ -1165,7 +1152,6 @@ recipe take @s minecraft:spruce_trapdoor
 recipe take @s minecraft:spruce_wood
 recipe take @s minecraft:spyglass
 recipe take @s minecraft:stick
-recipe take @s minecraft:stick_from_bamboo_item
 recipe take @s minecraft:sticky_piston
 recipe take @s minecraft:stone
 recipe take @s minecraft:stone_axe
@@ -1264,7 +1250,6 @@ recipe take @s minecraft:warped_fence_gate
 recipe take @s minecraft:warped_fungus_on_a_stick
 recipe take @s minecraft:warped_hanging_sign
 recipe take @s minecraft:warped_hyphae
-recipe take @s minecraft:warped_planks
 recipe take @s minecraft:warped_pressure_plate
 recipe take @s minecraft:warped_shelf
 recipe take @s minecraft:warped_sign
