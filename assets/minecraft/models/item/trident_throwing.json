@@ -1,0 +1,89 @@
+{
+	"format_version": "1.21.6",
+	"credit": "Made with Blockbench",
+	"textures": {
+		"1": "item/trident_model"
+	},
+	"elements": [
+		{
+			"from": [8, -9, 8],
+			"to": [9, 30, 10],
+			"rotation": {"angle": 0, "axis": "y", "origin": [7, 0, 8]},
+			"faces": {
+				"north": {"uv": [5.75, 0, 6.25, 8.5], "texture": "#1"},
+				"east": {"uv": [5.25, 0, 5.75, 8.5], "texture": "#1"},
+				"south": {"uv": [5, 0, 5.5, 8.5], "texture": "#1"},
+				"west": {"uv": [4.75, 0, 5.25, 8.25], "texture": "#1"},
+				"up": {"uv": [5.5, 0, 5.75, 0.5], "texture": "#1"},
+				"down": {"uv": [5.5, 0.5, 5.75, 1], "texture": "#1"}
+			}
+		},
+		{
+			"from": [0, -9, 9],
+			"to": [16, 4, 9],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0, 2, 9]},
+			"faces": {
+				"north": {"uv": [0.5, 3.5, 4.5, 0.25], "texture": "#1"},
+				"east": {"uv": [0, 0, 0, 3.25], "texture": "#1"},
+				"south": {"uv": [0.25, 6.5, 4.25, 3.25], "texture": "#1"},
+				"west": {"uv": [0, 0, 0, 3.25], "texture": "#1"},
+				"up": {"uv": [0, 0, 4, 0], "texture": "#1"},
+				"down": {"uv": [0, 0, 4, 0], "texture": "#1"}
+			}
+		}
+	],
+	"display": {
+		"thirdperson_righthand": {
+			"rotation": [-17, 90, 30],
+			"translation": [-0.59, -4.43, 2.42],
+			"scale": [1, 1, 0.59]
+		},
+		"thirdperson_lefthand": {
+			"rotation": [-17, 90, 30],
+			"translation": [-0.59, -4.43, 2.42],
+			"scale": [1, 1, 0.53]
+		},
+		"firstperson_righthand": {
+			"rotation": [105, 90, 30],
+			"translation": [1, 14, -14],
+			"scale": [1.01, 1, 0.71]
+		},
+		"firstperson_lefthand": {
+			"rotation": [105, 90, 30],
+			"translation": [1, 14, -14],
+			"scale": [1, 1, 0.64]
+		},
+		"ground": {
+			"rotation": [-180, 0, 0],
+			"translation": [0, 13.25, 0],
+			"scale": [1, 1, 0.5]
+		},
+		"head": {
+			"rotation": [120, 0, 0],
+			"translation": [-0.5, 9.5, -12.75],
+			"scale": [1, 1, 0.4]
+		},
+		"fixed": {
+			"rotation": [0, 0, 140],
+			"translation": [3.5, 4.75, -1],
+			"scale": [0.8, 0.8, 0.8]
+		}
+	},
+	"groups": [
+		{
+			"name": "trident_throwing",
+			"origin": [8, 8, 8],
+			"scope": 0,
+			"color": 0,
+			"children": [
+				{
+					"name": "group",
+					"origin": [8, 8, 8],
+					"scope": 0,
+					"color": 0,
+					"children": [0, 1]
+				}
+			]
+		}
+	]
+}

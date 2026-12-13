@@ -20,7 +20,7 @@
       },
       "on_true": {
         "type": "minecraft:model",
-        "model": "minecraft:item/trident_model"
+        "model": "minecraft:item/trident_throwing"
       }
     }
   }
