@@ -69,6 +69,23 @@ def generate_mcfunctions(config_path, output_dir):
             sub_sbs.append(sub)
             scoreboards.append(sub)
 
+        # 增量制判定：生涯统计准则创建时会回填历史值，直接用会"接任务即完成"。
+        # 因此为每个任务记录接任务时的基线（base），进度一律使用增量（delta = 生涯值 - 基线）。
+        is_collection = (not main_content and bool(contents))
+
+        base_sb = None
+        delta_sb = None
+        sub_bases = []
+        if team_scope == "team":
+            base_sb = {"name": f"{task_name}_base", "criterion": "dummy"}
+            delta_sb = {"name": f"{task_name}_delta", "criterion": "dummy"}
+        elif is_collection:
+            for content in contents:
+                sub_bases.append({"name": f"{task_name}_{content}_base", "criterion": "dummy"})
+        else:
+            base_sb = {"name": f"{task_name}_base", "criterion": "dummy"}
+            delta_sb = {"name": f"{task_name}_delta", "criterion": "dummy"}
+
         task_info = {
             "id": task_id,
             "type": task_type,
@@ -80,12 +97,15 @@ def generate_mcfunctions(config_path, output_dir):
             "main_sb": main_sb,
             "updata_sb": updata_sb,
             "all_sb": all_sb,
+            "base_sb": base_sb,
+            "delta_sb": delta_sb,
             "sub_sbs": sub_sbs,
+            "sub_bases": sub_bases,
             "scoreboards": scoreboards,
             "team_scope": team_scope,
             "color": color,
             "type_name": type_name,
-            "is_collection": (not main_content and contents),
+            "is_collection": is_collection,
             "icon": icon
         }
         all_tasks.append(task_info)
@@ -98,11 +118,14 @@ def generate_mcfunctions(config_path, output_dir):
             lines = [
                 f"# ===== {type_name}：{display_name} x{target}（队伍共享）=====",
                 "",
-                "# 仅在未完成时清零汇总板",
-                f"execute unless score {era} {all_sb['name']} matches {target}.. run scoreboard players set {era} {all_sb['name']} 0",
+                "# 每位成员：懒记录基线并计算个人增量（进度只统计接任务之后的部分）",
+                f"execute as @a[team={era}] unless score @s {base_sb['name']} matches .. run scoreboard players operation @s {base_sb['name']} = @s {main_sb['name']}",
+                f"execute as @a[team={era}] run scoreboard players operation @s {delta_sb['name']} = @s {main_sb['name']}",
+                f"execute as @a[team={era}] run scoreboard players operation @s {delta_sb['name']} -= @s {base_sb['name']}",
                 "",
-                "# 仅在未完成时累加个人击杀到队伍汇总板",
-                f"execute unless score {era} {all_sb['name']} matches {target}.. as @a[team={era}] run scoreboard players operation {era} {all_sb['name']} += @s {main_sb['name']}",
+                "# 仅在未完成时重算队伍汇总板（各成员增量之和）",
+                f"execute unless score {era} {all_sb['name']} matches {target}.. run scoreboard players set {era} {all_sb['name']} 0",
+                f"execute unless score {era} {all_sb['name']} matches {target}.. as @a[team={era}] run scoreboard players operation {era} {all_sb['name']} += @s {delta_sb['name']}",
                 "",
                 "# 更新 Bossbar 名称",
                 f'bossbar set {era} name ["当前时代 - ", {{text:"{era_display}",color:"#424529"}}, "   当前任务 - ", {{text:"[{type_name}] 共同击杀 {display_name} ",color:"{color}"}}, {{score:{{name:"{era}",objective:"{all_sb["name"]}"}}}}, {{text:"/{target}",color:"gray"}}]',
@@ -113,13 +136,24 @@ def generate_mcfunctions(config_path, output_dir):
         else:
             lines = []
             if task_info["is_collection"]:
-                for sub in sub_sbs:
+                # 集合类：主板每 tick 重算为各子项增量之和（不再累计生涯值）
+                lines.append(f"scoreboard players set @s {main_sb['name']} 0")
+                for sub, sub_base in zip(sub_sbs, sub_bases):
+                    lines.append(f"execute unless score @s {sub_base['name']} matches .. run scoreboard players operation @s {sub_base['name']} = @s {sub['name']}")
                     lines.append(f"scoreboard players operation @s {main_sb['name']} += @s {sub['name']}")
+                    lines.append(f"scoreboard players operation @s {main_sb['name']} -= @s {sub_base['name']}")
+            else:
+                # 个人单项目标：懒记录基线，进度 = 生涯值 - 基线
+                lines.append(f"execute unless score @s {base_sb['name']} matches .. run scoreboard players operation @s {base_sb['name']} = @s {main_sb['name']}")
+                lines.append(f"scoreboard players operation @s {delta_sb['name']} = @s {main_sb['name']}")
+                lines.append(f"scoreboard players operation @s {delta_sb['name']} -= @s {base_sb['name']}")
 
-            lines.append(f'execute unless entity @s[tag=task_done] unless score @s {main_sb["name"]} = @s {updata_sb["name"]} run title @s actionbar ["",{{"text":"{icon} ","color":"{color}"}},{{"text":"{type_name}: {display_name} ","color":"{color}"}},{{"score":{{"name":"@s","objective":"{main_sb["name"]}"}},"color":"gray"}},{{"text":"/{target}","color":"gray"}}]')
-            lines.append(f"execute unless entity @s[tag=task_done] unless score @s {main_sb['name']} = @s {updata_sb['name']} run tag @s add actionbar_block")
-            lines.append(f"scoreboard players operation @s {updata_sb['name']} = @s {main_sb['name']}")
-            lines.append(f"execute as @s unless entity @s[tag=task_done] if score @s {main_sb['name']} matches {target}.. run function {namespace}/random/{task_type}/{task_id}_c")
+            # 显示与完成判定：单项目标走 delta，集合类走重算后的主板
+            progress_sb = delta_sb["name"] if not task_info["is_collection"] else main_sb["name"]
+            lines.append(f'execute unless entity @s[tag=task_done] unless score @s {progress_sb} = @s {updata_sb["name"]} run title @s actionbar ["",{{"text":"{icon} ","color":"{color}"}},{{"text":"{type_name}: {display_name} ","color":"{color}"}},{{"score":{{"name":"@s","objective":"{progress_sb}"}},"color":"gray"}},{{"text":"/{target}","color":"gray"}}]')
+            lines.append(f"execute unless entity @s[tag=task_done] unless score @s {progress_sb} = @s {updata_sb['name']} run tag @s add actionbar_block")
+            lines.append(f"scoreboard players operation @s {updata_sb['name']} = @s {progress_sb}")
+            lines.append(f"execute as @s unless entity @s[tag=task_done] if score @s {progress_sb} matches {target}.. run function {namespace}/random/{task_type}/{task_id}_c")
 
         with open(os.path.join(type_path, f"{task_id}.mcfunction"), 'w', encoding='utf-8') as f:
             f.write("\n".join(lines))
@@ -174,8 +208,14 @@ def generate_mcfunctions(config_path, output_dir):
             roll_lines.append(f"execute if score {era} task matches {t['id']} run scoreboard objectives remove {t['updata_sb']['name']}")
         if t['all_sb']:
             roll_lines.append(f"execute if score {era} task matches {t['id']} run scoreboard objectives remove {t['all_sb']['name']}")
+        if t['base_sb']:
+            roll_lines.append(f"execute if score {era} task matches {t['id']} run scoreboard objectives remove {t['base_sb']['name']}")
+        if t['delta_sb']:
+            roll_lines.append(f"execute if score {era} task matches {t['id']} run scoreboard objectives remove {t['delta_sb']['name']}")
         for sub in t['sub_sbs']:
             roll_lines.append(f"execute if score {era} task matches {t['id']} run scoreboard objectives remove {sub['name']}")
+        for sub_base in t['sub_bases']:
+            roll_lines.append(f"execute if score {era} task matches {t['id']} run scoreboard objectives remove {sub_base['name']}")
 
     roll_lines.append("")
     roll_lines.append(f"execute store result score {era} task run random value 0..{max_id}")
@@ -194,9 +234,15 @@ def generate_mcfunctions(config_path, output_dir):
             roll_lines.append(f"execute if score {era} task matches {t['id']} run scoreboard objectives add {t['updata_sb']['name']} dummy")
         if t['all_sb']:
             roll_lines.append(f"execute if score {era} task matches {t['id']} run scoreboard objectives add {t['all_sb']['name']} dummy")
+        if t['base_sb']:
+            roll_lines.append(f"execute if score {era} task matches {t['id']} run scoreboard objectives add {t['base_sb']['name']} dummy")
+        if t['delta_sb']:
+            roll_lines.append(f"execute if score {era} task matches {t['id']} run scoreboard objectives add {t['delta_sb']['name']} dummy")
 
         for sub in t['sub_sbs']:
             roll_lines.append(f"execute if score {era} task matches {t['id']} run scoreboard objectives add {sub['name']} {sub['criterion']}")
+        for sub_base in t['sub_bases']:
+            roll_lines.append(f"execute if score {era} task matches {t['id']} run scoreboard objectives add {sub_base['name']} dummy")
 
     with open(os.path.join(output_dir, "roll.mcfunction"), 'w', encoding='utf-8') as f:
         f.write("\n".join(roll_lines))
