@@ -9,6 +9,13 @@ scoreboard players add a time 1
 execute if score a time matches 1200.. positioned over world_surface positioned 0 0 0 run function age:update/time
 
 
+# 节流门控（性能：高频扫描降频执行，不影响判定结果）
+scoreboard players add a gate4 1
+execute if score a gate4 matches 4.. run scoreboard players set a gate4 0
+scoreboard players add a gate10 1
+execute if score a gate10 matches 10.. run scoreboard players set a gate10 0
+
+
 # 新玩家加入
 function age:update/new
 
@@ -106,8 +113,8 @@ effect give @a[team=old_stone_age] weakness 5
 
 
 
-# 配方锁定
-execute as @a[team=old_stone_age] run function age:recipe_take/old_stone_age
+# 配方锁定（每 4 tick 执行一次）
+execute if score a gate4 matches 1 as @a[team=old_stone_age] run function age:recipe_take/old_stone_age
 
 
 # 任务跟踪
@@ -131,8 +138,8 @@ execute if score #state time matches 32.. run function age:state/show
 
 
 # 其他
-# 检测旧石器玩家是否看向容器，如果是则锁定
-execute as @a[team=old_stone_age] at @s run function age:container/unlock_radius
+# 检测旧石器玩家是否看向容器，如果是则锁定（每 10 tick 执行一次）
+execute if score a gate10 matches 1 as @a[team=old_stone_age] at @s run function age:container/unlock_radius
 execute as @a[team=old_stone_age] at @s anchored eyes run function age:container/lock_sight
 # 破坏旧石器玩家周围红石方块
 execute as @a[team=old_stone_age] at @s run fill ~-2 ~-2 ~-2 ~2 ~2 ~2 air replace #age:redstone_blocks destroy

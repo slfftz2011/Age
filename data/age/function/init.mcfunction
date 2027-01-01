@@ -103,6 +103,8 @@ bossbar set modern_age value 1
 scoreboard objectives add death deathCount "死亡榜"
 
 scoreboard objectives add time dummy "计时器"
+scoreboard objectives add gate4 dummy "节流门控-4tick"
+scoreboard objectives add gate10 dummy "节流门控-10tick"
 scoreboard objectives add age_menu trigger "游戏菜单"
 scoreboard objectives add age_gamerule_page trigger "游戏规则翻页"
 
