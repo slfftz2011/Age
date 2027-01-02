@@ -2,7 +2,7 @@
   "era": "old_stone_age",
   "era_display": "旧石器时代",
   "namespace": "age:task/old_stone_age",
-  "max_task_id": 57,
+  "max_task_id": 56,
   "types": [
     { "id": "hunt", "name": "狩猎", "color": "#CFCF5F", "team_scope": "personal", "criterion": "killed", "icon": "🏹" },
     { "id": "suppress", "name": "围剿", "color": "red", "team_scope": "team", "criterion": "killed", "icon": "⚔" },

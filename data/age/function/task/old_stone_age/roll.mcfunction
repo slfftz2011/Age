@@ -272,7 +272,7 @@ execute if score old_stone_age task matches 56 run scoreboard objectives remove 
 execute if score old_stone_age task matches 56 run scoreboard objectives remove gravel_base
 execute if score old_stone_age task matches 56 run scoreboard objectives remove gravel_delta
 
-execute store result score old_stone_age task run random value 0..57
+execute store result score old_stone_age task run random value 0..56
 
 # ===== 根据新任务创建计分板（主 → updata/all → 子） =====
 execute if score old_stone_age task matches 1 run scoreboard objectives add pig_hunt minecraft.killed:minecraft.pig "狩猎猪"
