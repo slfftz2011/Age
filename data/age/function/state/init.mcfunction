@@ -35,6 +35,8 @@ scoreboard objectives add is_admin dummy
 scoreboard objectives add temp_step_pending dummy
 scoreboard objectives add temp_step_abs dummy
 scoreboard objectives add env_temp dummy
+scoreboard objectives add env_temp_block dummy
+scoreboard objectives add temp_scan_timer dummy
 scoreboard objectives add metal_modify dummy
 scoreboard objectives add temp_delta dummy
 scoreboard objectives add temp_diff dummy

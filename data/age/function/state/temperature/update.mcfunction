@@ -10,7 +10,15 @@ execute if score @s temp_step_pending matches ..-1 run scoreboard players set @s
 function age:state/temperature/env/base
 function age:state/temperature/env/biome
 function age:state/temperature/env/weather
-function age:state/temperature/env/block
+
+# 方块热源/冷源扫描降频：每 10 tick 重扫一次写入 env_temp_block，其余轮次复用缓存
+# 温度结算节奏仍为每 5 tick，趋近速度与手感不变
+scoreboard players add @s temp_scan_timer 1
+execute if score @s temp_scan_timer matches 2.. run scoreboard players set @s temp_scan_timer 0
+execute if score @s temp_scan_timer matches 1 run function age:state/temperature/env/scan_refresh
+scoreboard players operation @s env_temp += @s env_temp_block
+execute if score @s env_temp matches 51.. run scoreboard players set @s env_temp 50
+execute if score @s env_temp matches ..-41 run scoreboard players set @s env_temp -40
 
 # 2. 铜套检测：直接赋值 temperature = env_temp 并返回（逻辑不变）
 execute if items entity @s armor.head minecraft:copper_helmet if items entity @s armor.chest minecraft:copper_chestplate if items entity @s armor.legs minecraft:copper_leggings if items entity @s armor.feet minecraft:copper_boots run scoreboard players operation @s temperature = @s env_temp

@@ -45,12 +45,11 @@ def generate():
                         f"{spec} run scoreboard players"
                     )
                     if value > 0:
-                        lines.append(f"{cmd} add @s env_temp {value}")
+                        lines.append(f"{cmd} add @s env_temp_block {value}")
                     else:
-                        lines.append(f"{cmd} remove @s env_temp {-value}")
+                        lines.append(f"{cmd} remove @s env_temp_block {-value}")
     lines.append("")
-    lines.append("execute if score @s env_temp matches 51.. run scoreboard players set @s env_temp 50")
-    lines.append("execute if score @s env_temp matches ..-41 run scoreboard players set @s env_temp -40")
+    # 上下限钳制移至 temperature/update.mcfunction（缓存累加到 env_temp 之后统一执行）
     return "\n".join(lines)
 
 
