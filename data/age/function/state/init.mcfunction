@@ -48,7 +48,6 @@ scoreboard objectives add temp_trend dummy
 scoreboard objectives add temp_y dummy
 scoreboard objectives add temperature dummy
 scoreboard objectives add temperature.tmp dummy
-scoreboard objectives add temperature_resistance dummy
 
 # 口渴值
 scoreboard objectives add thirst_counter dummy
