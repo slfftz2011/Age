@@ -5,6 +5,12 @@ tellraw @s {text:"========== 更新日志 ==========",color:"gold"}
 tellraw @s [{text:"当前版本：",color:"gray"},{text:"Age @VERSION@",color:"yellow"}]
 tellraw @s {text:"",color:"white"}
 
+tellraw @s [{text:"[旧石器内容]",color:"gold","bold":true},{text:"主线与挑战扩充：",color:"white"}]
+tellraw @s {text:"  · 主线新章：削木为碟 → 沙里淘金 → 饮泽（木碟、筛子与饮水）",color:"gray"}
+tellraw @s {text:"  · 主线新章：除秽（僵尸、蜘蛛、苦力怕 各击杀一只）",color:"gray"}
+tellraw @s {text:"  · 新挑战：连珠（筛淘十连击）、行者无疆（冷/热/湿群系）、徒手搏僵、四器俱全",color:"gray"}
+tellraw @s {text:"",color:"white"}
+
 tellraw @s [{text:"[性能]",color:"gold","bold":true},{text:"重构高频循环的执行节奏，命令负担大幅下降：",color:"white"}]
 tellraw @s {text:"  · 配方锁定改为每 4 tick 扫描一次（由每 tick 1,400+ 条命令降至 1/4）",color:"gray"}
 tellraw @s {text:"  · 容器半径锁定改为每 10 tick 判定一次",color:"gray"}
