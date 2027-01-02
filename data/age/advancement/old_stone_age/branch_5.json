@@ -1,0 +1,57 @@
+{
+  "display": {
+    "title": [
+      "",
+      {
+        "text": "挑战5:",
+        "color": "aqua",
+        "bold": true
+      },
+      " 行者无疆"
+    ],
+    "description": "踏足寒冷、炎热与潮湿之地",
+    "icon": {
+      "id": "minecraft:compass"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "parent": "age:old_stone_age/branch_root",
+  "criteria": {
+    "visit_cold": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "biome": "#age:cold_biomes"
+          }
+        }
+      }
+    },
+    "visit_hot": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "biome": "#age:hot_biomes"
+          }
+        }
+      }
+    },
+    "visit_humid": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "biome": "#age:very_humid_biomes"
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "age:task/old_stone_age/branch/5"
+  }
+}

@@ -112,11 +112,14 @@ def generate_branch(branch_data, index, age):
     custom_criteria = branch_data.get('criteria')
     criteria = build_criteria(custom_criteria)
     
+    rewards = {"function": f"age:task/{age}/branch/{index}"}
+    rewards.update(branch_data.get('rewards', {}))
+
     return {
         "display": display,
         "parent": f"age:{age}/branch_root",
         "criteria": criteria,
-        "rewards": {"function": f"age:task/{age}/branch/{index}"}
+        "rewards": rewards
     }
 
 # ======================== 主线节点生成 ========================
@@ -165,6 +168,11 @@ def generate_main_nodes(node, index, parent_index, age, results):
             f" {value['title.name']} - 任务已发布"
         ]
         unlocker_parent = f"age:{age}/phase_{parent_index}" if parent_index else f"age:{age}/root"
+        unlocker_rewards = {
+            "function": f"age:task/{age}/main/{index}_unlock"
+        }
+        unlocker_rewards.update(value.get('rewards', {}))
+
         unlocker = {
             "display": {
                 "title": unlocker_title,
@@ -180,9 +188,7 @@ def generate_main_nodes(node, index, parent_index, age, results):
                     "trigger": "minecraft:impossible"
                 }
             },
-            "rewards": {
-                "function": f"age:task/{age}/main/{index}_unlock"
-            }
+            "rewards": unlocker_rewards
         }
 
         # ----- 展示进度 -----

@@ -1,0 +1,58 @@
+{
+  "display": {
+    "title": [
+      "",
+      {
+        "text": "挑战7:",
+        "color": "aqua",
+        "bold": true
+      },
+      " 四器俱全"
+    ],
+    "description": "打制出 手斧、小刀、锥、凿子 各一件",
+    "icon": {
+      "id": "minecraft:stone_axe"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "parent": "age:old_stone_age/branch_root",
+  "criteria": {
+    "collect_all": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:stone_axe",
+            "components": {
+              "minecraft:item_model": "age:chopper"
+            }
+          },
+          {
+            "items": "minecraft:stone_sword",
+            "components": {
+              "minecraft:item_model": "age:scraper"
+            }
+          },
+          {
+            "items": "minecraft:stone_sword",
+            "components": {
+              "minecraft:item_model": "age:point"
+            }
+          },
+          {
+            "items": "minecraft:stone_shovel",
+            "components": {
+              "minecraft:item_model": "age:engraver"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "function": "age:task/old_stone_age/branch/7"
+  }
+}

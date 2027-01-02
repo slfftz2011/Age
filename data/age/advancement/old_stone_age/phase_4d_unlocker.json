@@ -1,0 +1,29 @@
+{
+  "display": {
+    "title": [
+      "",
+      {
+        "text": "阶段4d:",
+        "color": "green",
+        "bold": true
+      },
+      " 饮泽 - 任务已发布"
+    ],
+    "description": "饮下一碟水",
+    "icon": {
+      "id": "minecraft:potion"
+    },
+    "hidden": false,
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "parent": "age:old_stone_age/phase_3d",
+  "criteria": {
+    "unlock": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "function": "age:task/old_stone_age/main/4d_unlock"
+  }
+}

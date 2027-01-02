@@ -1,0 +1,78 @@
+{
+  "display": {
+    "title": [
+      "",
+      {
+        "text": "阶段5a:",
+        "color": "green",
+        "bold": true
+      },
+      " 除秽"
+    ],
+    "description": {
+      "text": "击杀 僵尸、蜘蛛、苦力怕 各一只",
+      "strikethrough": true
+    },
+    "icon": {
+      "id": "minecraft:zombie_head"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "parent": "age:old_stone_age/phase_5a_unlocker",
+  "criteria": {
+    "kill_zombie": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:zombie"
+        },
+        "player": {
+          "type_specific": {
+            "type": "player",
+            "advancements": {
+              "age:old_stone_age/phase_5a_unlocker": true
+            }
+          }
+        }
+      }
+    },
+    "kill_spider": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:spider"
+        },
+        "player": {
+          "type_specific": {
+            "type": "player",
+            "advancements": {
+              "age:old_stone_age/phase_5a_unlocker": true
+            }
+          }
+        }
+      }
+    },
+    "kill_creeper": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:creeper"
+        },
+        "player": {
+          "type_specific": {
+            "type": "player",
+            "advancements": {
+              "age:old_stone_age/phase_5a_unlocker": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "age:task/old_stone_age/main/5a_complete"
+  }
+}

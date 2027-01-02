@@ -3,4 +3,4 @@ execute if entity @s[team=old_stone_age] run scoreboard players add old_stone_ag
 xp add @s 20
 tellraw @a ["",{text:"恭喜玩家 ",color:"#aaddaa"},{type:"selector",selector:"@s"},{text:" 完成了阶段任务 ",color:"#aaddaa"},{text:"白骨之殇",color:"green"},{text:" !",color:"#aaddaa"}]
 tellraw @a {text:"时代进度 +40! ",color:"#aaddaa"}
-scoreboard players set @s task_old_stone_a_done 1
+advancement grant @s only age:old_stone_age/phase_5a_unlocker

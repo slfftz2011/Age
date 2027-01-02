@@ -73,14 +73,79 @@
                                         "items": "minecraft:air"
                                     }
                                 }
-                            },
-                            "killing_blow": {
-                                "is_lightning": true,
-                                "is_explosion": true,
-                                "is_fire": true,
-                                "is_magic": true,
-                                "is_projectile": true
                             }
+                        }
+                    }
+                }
+            },
+            {
+                "title.name": "连珠",
+                "description": "筛淘砂砾达成 10 连击",
+                "icon": { "id": "minecraft:arrow" },
+                "criteria": {
+                    "combo": {
+                        "trigger": "minecraft:impossible"
+                    }
+                }
+            },
+            {
+                "title.name": "行者无疆",
+                "description": "踏足寒冷、炎热与潮湿之地",
+                "icon": { "id": "minecraft:compass" },
+                "criteria": {
+                    "visit_cold": {
+                        "trigger": "minecraft:location",
+                        "conditions": {
+                            "player": { "location": { "biome": "#age:cold_biomes" } }
+                        }
+                    },
+                    "visit_hot": {
+                        "trigger": "minecraft:location",
+                        "conditions": {
+                            "player": { "location": { "biome": "#age:hot_biomes" } }
+                        }
+                    },
+                    "visit_humid": {
+                        "trigger": "minecraft:location",
+                        "conditions": {
+                            "player": { "location": { "biome": "#age:very_humid_biomes" } }
+                        }
+                    }
+                }
+            },
+            {
+                "title.name": "徒手搏僵",
+                "description": "双手空空击败一只僵尸",
+                "icon": { "id": "minecraft:rotten_flesh" },
+                "criteria": {
+                    "kill_zombie": {
+                        "trigger": "minecraft:player_killed_entity",
+                        "conditions": {
+                            "entity": { "type": "minecraft:zombie" },
+                            "player": {
+                                "equipment": {
+                                    "mainhand": { "items": "minecraft:air" },
+                                    "offhand": { "items": "minecraft:air" }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            {
+                "title.name": "四器俱全",
+                "description": "打制出 手斧、小刀、锥、凿子 各一件",
+                "icon": { "id": "minecraft:stone_axe" },
+                "criteria": {
+                    "collect_all": {
+                        "trigger": "minecraft:inventory_changed",
+                        "conditions": {
+                            "items": [
+                                { "items": "minecraft:stone_axe", "components": { "minecraft:item_model": "age:chopper" } },
+                                { "items": "minecraft:stone_sword", "components": { "minecraft:item_model": "age:scraper" } },
+                                { "items": "minecraft:stone_sword", "components": { "minecraft:item_model": "age:point" } },
+                                { "items": "minecraft:stone_shovel", "components": { "minecraft:item_model": "age:engraver" } }
+                            ]
                         }
                     }
                 }
@@ -135,7 +200,61 @@
                                         "icon": { "id": "minecraft:bone" },
                                         "hidden": false
                                     },
-                                    "child": []
+                                    "child": [
+                                        {
+                                            "value": {
+                                                "title.name": "除秽",
+                                                "description": "击杀 僵尸、蜘蛛、苦力怕 各一只",
+                                                "icon": { "id": "minecraft:zombie_head" },
+                                                "hidden": false,
+                                                "criteria": {
+                                                        "kill_zombie": {
+                                                            "trigger": "minecraft:player_killed_entity",
+                                                            "conditions": {
+                                                                "entity": { "type": "minecraft:zombie" },
+                                                                "player": {
+                                                                    "type_specific": {
+                                                                        "type": "player",
+                                                                        "advancements": {
+                                                                            "age:old_stone_age/phase_5a_unlocker": true
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+                                                        },
+                                                        "kill_spider": {
+                                                            "trigger": "minecraft:player_killed_entity",
+                                                            "conditions": {
+                                                                "entity": { "type": "minecraft:spider" },
+                                                                "player": {
+                                                                    "type_specific": {
+                                                                        "type": "player",
+                                                                        "advancements": {
+                                                                            "age:old_stone_age/phase_5a_unlocker": true
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+                                                        },
+                                                        "kill_creeper": {
+                                                            "trigger": "minecraft:player_killed_entity",
+                                                            "conditions": {
+                                                                "entity": { "type": "minecraft:creeper" },
+                                                                "player": {
+                                                                    "type_specific": {
+                                                                        "type": "player",
+                                                                        "advancements": {
+                                                                            "age:old_stone_age/phase_5a_unlocker": true
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                }
+                                            },
+                                            "child": []
+                                        }
+                                    ]
                                 }
                             ]
                         }
@@ -154,6 +273,7 @@
                                 "title.name": "方寸之间",
                                 "description": "制作燧石工作台",
                                 "icon": { "id": "minecraft:crafting_table" },
+                                "rewards": { "recipes": ["minecraft:crafting_table"] },
                                 "hidden": false,
                                 "criteria": {
                                     "crafting_table": {
@@ -192,6 +312,7 @@
                                         "title.name": "一矢之遥",
                                         "description": "制作一张弹弓",
                                         "icon": { "id": "minecraft:bow" },
+                                        "rewards": { "recipes": ["age:crafting/slingshot"] },
                                         "hidden": false,
                                         "criteria": {
                                             "slingshot": {
@@ -276,6 +397,97 @@
                         }
                     },
                     "child": []
+                },
+                {
+                    "value": {
+                                        "title.name": "削木为碟",
+                                        "description": "制作一个木碟",
+                                        "icon": { "id": "minecraft:glass_bottle" },
+                                        "hidden": false,
+                                        "criteria": {
+                                            "craft": {
+                                                "trigger": "minecraft:recipe_crafted",
+                                                "conditions": {
+                                                    "recipe_id": "age:crafting/wooden_bottle",
+                                                    "ingredients": [
+                                                        { "items": "minecraft:stick" },
+                                                        { "items": "#minecraft:planks" }
+                                                    ],
+                                                    "player": {
+                                                        "type_specific": {
+                                                            "type": "player",
+                                                            "advancements": {
+                                                                "age:old_stone_age/phase_2d_unlocker": true
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                    },
+                    "child": [
+                        {
+                            "value": {
+                                        "title.name": "沙里淘金",
+                                        "description": "制作一把筛子",
+                                        "icon": { "id": "minecraft:gravel" },
+                                        "hidden": false,
+                                        "criteria": {
+                                            "craft": {
+                                                "trigger": "minecraft:recipe_crafted",
+                                                "conditions": {
+                                                    "recipe_id": "age:crafting/sieve",
+                                                    "ingredients": [
+                                                        { "items": "minecraft:string" },
+                                                        { "items": "minecraft:stick" },
+                                                        { "items": "minecraft:flint" }
+                                                    ],
+                                                    "player": {
+                                                        "type_specific": {
+                                                            "type": "player",
+                                                            "advancements": {
+                                                                "age:old_stone_age/phase_3d_unlocker": true
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                            },
+                            "child": [
+                                {
+                                    "value": {
+                                        "title.name": "饮泽",
+                                        "description": "饮下一碟水",
+                                        "icon": { "id": "minecraft:potion" },
+                                        "hidden": false,
+                                        "criteria": {
+                                            "drink_water": {
+                                                "trigger": "minecraft:consume_item",
+                                                "conditions": {
+                                                    "item": {
+                                                        "items": "minecraft:potion",
+                                                        "components": {
+                                                            "minecraft:potion_contents": "water"
+                                                        }
+                                                    },
+                                                    "player": {
+                                                        "type_specific": {
+                                                            "type": "player",
+                                                            "advancements": {
+                                                                "age:old_stone_age/phase_4d_unlocker": true
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    },
+                                    "child": []
+                                }
+                            ]
+                        }
+                    ]
                 }
             ]
         }

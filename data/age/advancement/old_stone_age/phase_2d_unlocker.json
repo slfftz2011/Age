@@ -1,0 +1,29 @@
+{
+  "display": {
+    "title": [
+      "",
+      {
+        "text": "阶段2d:",
+        "color": "green",
+        "bold": true
+      },
+      " 削木为碟 - 任务已发布"
+    ],
+    "description": "制作一个木碟",
+    "icon": {
+      "id": "minecraft:glass_bottle"
+    },
+    "hidden": false,
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "parent": "age:old_stone_age/phase_1",
+  "criteria": {
+    "unlock": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "function": "age:task/old_stone_age/main/2d_unlock"
+  }
+}

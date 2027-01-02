@@ -1,0 +1,45 @@
+{
+  "display": {
+    "title": [
+      "",
+      {
+        "text": "挑战6:",
+        "color": "aqua",
+        "bold": true
+      },
+      " 徒手搏僵"
+    ],
+    "description": "双手空空击败一只僵尸",
+    "icon": {
+      "id": "minecraft:rotten_flesh"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "parent": "age:old_stone_age/branch_root",
+  "criteria": {
+    "kill_zombie": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:zombie"
+        },
+        "player": {
+          "equipment": {
+            "mainhand": {
+              "items": "minecraft:air"
+            },
+            "offhand": {
+              "items": "minecraft:air"
+            }
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "age:task/old_stone_age/branch/6"
+  }
+}

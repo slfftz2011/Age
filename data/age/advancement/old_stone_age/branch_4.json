@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": [
+      "",
+      {
+        "text": "挑战4:",
+        "color": "aqua",
+        "bold": true
+      },
+      " 连珠"
+    ],
+    "description": "筛淘砂砾达成 10 连击",
+    "icon": {
+      "id": "minecraft:arrow"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "parent": "age:old_stone_age/branch_root",
+  "criteria": {
+    "combo": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "function": "age:task/old_stone_age/branch/4"
+  }
+}

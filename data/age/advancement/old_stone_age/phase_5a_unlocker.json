@@ -1,0 +1,29 @@
+{
+  "display": {
+    "title": [
+      "",
+      {
+        "text": "阶段5a:",
+        "color": "green",
+        "bold": true
+      },
+      " 除秽 - 任务已发布"
+    ],
+    "description": "击杀 僵尸、蜘蛛、苦力怕 各一只",
+    "icon": {
+      "id": "minecraft:zombie_head"
+    },
+    "hidden": false,
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "parent": "age:old_stone_age/phase_4a",
+  "criteria": {
+    "unlock": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "function": "age:task/old_stone_age/main/5a_unlock"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "display": {
+    "title": [
+      "",
+      {
+        "text": "阶段4d:",
+        "color": "green",
+        "bold": true
+      },
+      " 饮泽"
+    ],
+    "description": {
+      "text": "饮下一碟水",
+      "strikethrough": true
+    },
+    "icon": {
+      "id": "minecraft:potion"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "parent": "age:old_stone_age/phase_4d_unlocker",
+  "criteria": {
+    "drink_water": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "minecraft:potion",
+          "components": {
+            "minecraft:potion_contents": "water"
+          }
+        },
+        "player": {
+          "type_specific": {
+            "type": "player",
+            "advancements": {
+              "age:old_stone_age/phase_4d_unlocker": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "age:task/old_stone_age/main/4d_complete"
+  }
+}

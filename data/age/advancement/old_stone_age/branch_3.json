@@ -35,13 +35,6 @@
               "items": "minecraft:air"
             }
           }
-        },
-        "killing_blow": {
-          "is_lightning": true,
-          "is_explosion": true,
-          "is_fire": true,
-          "is_magic": true,
-          "is_projectile": true
         }
       }
     }

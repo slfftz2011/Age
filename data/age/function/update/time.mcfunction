@@ -24,3 +24,7 @@ execute if score time task matches 20.. run gamerule doImmediateRespawn false
 execute if score time task matches 20.. run function age:task/roll
 execute if score old_stone_age task matches 14 run gamerule doImmediateRespawn true
 execute as @a unless entity @s[team=old_stone_age] run gamerule doImmediateRespawn true
+
+# 兼容旧存档：已通过前置阶段但未解锁新增内容的玩家补发解锁
+advancement grant @a[team=old_stone_age,advancements={age:old_stone_age/phase_1=true,age:old_stone_age/phase_2d_unlocker=false}] only age:old_stone_age/phase_2d_unlocker
+advancement grant @a[team=old_stone_age,advancements={age:old_stone_age/phase_4a=true,age:old_stone_age/phase_5a_unlocker=false}] only age:old_stone_age/phase_5a_unlocker
