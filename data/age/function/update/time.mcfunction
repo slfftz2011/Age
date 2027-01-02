@@ -28,3 +28,6 @@ execute as @a unless entity @s[team=old_stone_age] run gamerule doImmediateRespa
 # 兼容旧存档：已通过前置阶段但未解锁新增内容的玩家补发解锁
 advancement grant @a[team=old_stone_age,advancements={age:old_stone_age/phase_1=true,age:old_stone_age/phase_2d_unlocker=false}] only age:old_stone_age/phase_2d_unlocker
 advancement grant @a[team=old_stone_age,advancements={age:old_stone_age/phase_4a=true,age:old_stone_age/phase_5a_unlocker=false}] only age:old_stone_age/phase_5a_unlocker
+# 兼容旧存档：已过石语者/开天但尚未拿到科技配方的玩家补发
+execute as @a[team=old_stone_age,tag=!tech_recipes_fire] if entity @s[advancements={age:old_stone_age/phase_1=true}] run function age:fire/recipes_fire
+execute as @a[team=old_stone_age,tag=!tech_recipes_tool] if entity @s[advancements={age:old_stone_age/phase_2b=true}] run function age:fire/recipes_tool

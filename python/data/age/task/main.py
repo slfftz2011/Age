@@ -119,7 +119,7 @@ def generate_mcfunctions(config_path, output_dir):
                 f"# ===== {type_name}：{display_name} x{target}（队伍共享）=====",
                 "",
                 "# 每位成员：懒记录基线并计算个人增量（进度只统计接任务之后的部分）",
-                f"execute as @a[team={era}] unless score @s {base_sb['name']} matches .. run scoreboard players operation @s {base_sb['name']} = @s {main_sb['name']}",
+                f"execute as @a[team={era}] unless score @s {base_sb['name']} matches -2147483648.. run scoreboard players operation @s {base_sb['name']} = @s {main_sb['name']}",
                 f"execute as @a[team={era}] run scoreboard players operation @s {delta_sb['name']} = @s {main_sb['name']}",
                 f"execute as @a[team={era}] run scoreboard players operation @s {delta_sb['name']} -= @s {base_sb['name']}",
                 "",
@@ -139,12 +139,12 @@ def generate_mcfunctions(config_path, output_dir):
                 # 集合类：主板每 tick 重算为各子项增量之和（不再累计生涯值）
                 lines.append(f"scoreboard players set @s {main_sb['name']} 0")
                 for sub, sub_base in zip(sub_sbs, sub_bases):
-                    lines.append(f"execute unless score @s {sub_base['name']} matches .. run scoreboard players operation @s {sub_base['name']} = @s {sub['name']}")
+                    lines.append(f"execute unless score @s {sub_base['name']} matches -2147483648.. run scoreboard players operation @s {sub_base['name']} = @s {sub['name']}")
                     lines.append(f"scoreboard players operation @s {main_sb['name']} += @s {sub['name']}")
                     lines.append(f"scoreboard players operation @s {main_sb['name']} -= @s {sub_base['name']}")
             else:
                 # 个人单项目标：懒记录基线，进度 = 生涯值 - 基线
-                lines.append(f"execute unless score @s {base_sb['name']} matches .. run scoreboard players operation @s {base_sb['name']} = @s {main_sb['name']}")
+                lines.append(f"execute unless score @s {base_sb['name']} matches -2147483648.. run scoreboard players operation @s {base_sb['name']} = @s {main_sb['name']}")
                 lines.append(f"scoreboard players operation @s {delta_sb['name']} = @s {main_sb['name']}")
                 lines.append(f"scoreboard players operation @s {delta_sb['name']} -= @s {base_sb['name']}")
 

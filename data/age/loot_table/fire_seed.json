@@ -1,0 +1,56 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:echo_shard",
+          "functions": [
+            {
+              "function": "minecraft:set_custom_data",
+              "tag": {
+                "from": "old_stone_age",
+                "special": 0
+              }
+            },
+            {
+              "function": "minecraft:set_name",
+              "name": {
+                "text": "火种",
+                "italic": false
+              },
+              "target": "item_name"
+            },
+            {
+              "function": "minecraft:set_lore",
+              "entity": "this",
+              "lore": [
+                {
+                  "text": "搓出来的火种，能点燃火把、炉与篝火，用一次就耗掉",
+                  "color": "green"
+                },
+                [
+                  "「通过",
+                  {
+                    "text": "旧石器时代",
+                    "color": "#424529"
+                  },
+                  "途径获取」"
+                ]
+              ],
+              "mode": "replace_all"
+            },
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:item_model": "age:fire_seed"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "random_sequence": "age:loot/fire_seed"
+}

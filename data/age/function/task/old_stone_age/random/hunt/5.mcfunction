@@ -1,4 +1,4 @@
-execute unless score @s horse_base matches .. run scoreboard players operation @s horse_base = @s horse_hunt
+execute unless score @s horse_base matches -2147483648.. run scoreboard players operation @s horse_base = @s horse_hunt
 scoreboard players operation @s horse_delta = @s horse_hunt
 scoreboard players operation @s horse_delta -= @s horse_base
 execute unless entity @s[tag=task_done] unless score @s horse_delta = @s horse_updata run title @s actionbar ["",{"text":"🏹 ","color":"#CFCF5F"},{"text":"狩猎: 马 ","color":"#CFCF5F"},{"score":{"name":"@s","objective":"horse_delta"},"color":"gray"},{"text":"/3","color":"gray"}]

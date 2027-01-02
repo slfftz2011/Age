@@ -1,4 +1,4 @@
-execute unless score @s squid_base matches .. run scoreboard players operation @s squid_base = @s squid_fish
+execute unless score @s squid_base matches -2147483648.. run scoreboard players operation @s squid_base = @s squid_fish
 scoreboard players operation @s squid_delta = @s squid_fish
 scoreboard players operation @s squid_delta -= @s squid_base
 execute unless entity @s[tag=task_done] unless score @s squid_delta = @s squid_updata run title @s actionbar ["",{"text":"🎣 ","color":"#55AAFF"},{"text":"捕获: 鱿鱼 ","color":"#55AAFF"},{"score":{"name":"@s","objective":"squid_delta"},"color":"gray"},{"text":"/3","color":"gray"}]

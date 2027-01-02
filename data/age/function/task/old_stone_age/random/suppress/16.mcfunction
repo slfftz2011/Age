@@ -1,7 +1,7 @@
 # ===== 围剿：蜘蛛 x5（队伍共享）=====
 
 # 每位成员：懒记录基线并计算个人增量（进度只统计接任务之后的部分）
-execute as @a[team=old_stone_age] unless score @s spider_base matches .. run scoreboard players operation @s spider_base = @s spider_suppress
+execute as @a[team=old_stone_age] unless score @s spider_base matches -2147483648.. run scoreboard players operation @s spider_base = @s spider_suppress
 execute as @a[team=old_stone_age] run scoreboard players operation @s spider_delta = @s spider_suppress
 execute as @a[team=old_stone_age] run scoreboard players operation @s spider_delta -= @s spider_base
 

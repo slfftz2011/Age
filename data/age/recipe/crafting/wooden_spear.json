@@ -1,0 +1,61 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "minecraft:stick",
+    "minecraft:stick",
+    "minecraft:flint",
+    "minecraft:string"
+  ],
+  "result": {
+    "id": "minecraft:wooden_sword",
+    "count": 1,
+    "components": {
+      "minecraft:item_name": "木矛",
+      "minecraft:custom_data": {
+        "from": "old_stone_age",
+        "special": 0
+      },
+      "minecraft:item_model": "age:wooden_spear",
+      "minecraft:lore": [
+        {
+          "text": "削尖的长木杆，绑上石片。伤害 5.5，攻击距离 +0.8",
+          "color": "green"
+        },
+        [
+          "「通过",
+          {
+            "text": "旧石器时代",
+            "color": "#424529"
+          },
+          "途径获取」"
+        ]
+      ],
+      "minecraft:max_damage": 150,
+      "minecraft:max_stack_size": 1,
+      "minecraft:attribute_modifiers": [
+        {
+          "type": "minecraft:attack_damage",
+          "id": "age:spear_damage",
+          "amount": 4.5,
+          "operation": "add_value",
+          "slot": "mainhand"
+        },
+        {
+          "type": "minecraft:attack_speed",
+          "id": "age:spear_speed",
+          "amount": -2.4,
+          "operation": "add_value",
+          "slot": "mainhand"
+        },
+        {
+          "type": "minecraft:entity_interaction_range",
+          "id": "age:spear_reach",
+          "amount": 0.8,
+          "operation": "add_value",
+          "slot": "mainhand"
+        }
+      ]
+    }
+  }
+}

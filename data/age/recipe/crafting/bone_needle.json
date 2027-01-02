@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:bone",
+    "minecraft:flint"
+  ],
+  "result": {
+    "id": "minecraft:armadillo_scute",
+    "count": 1,
+    "components": {
+      "minecraft:item_name": "骨针",
+      "minecraft:custom_data": {
+        "from": "old_stone_age",
+        "special": 0
+      },
+      "minecraft:item_model": "age:bone_needle",
+      "minecraft:lore": [
+        {
+          "text": "一次性：每缝一件皮甲要磨掉一根",
+          "color": "green"
+        },
+        [
+          "「通过",
+          {
+            "text": "旧石器时代",
+            "color": "#424529"
+          },
+          "途径获取」"
+        ]
+      ]
+    }
+  }
+}

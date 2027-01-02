@@ -1,0 +1,31 @@
+{
+  "criteria": {
+    "use": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "item": {
+          "items": "minecraft:echo_shard",
+          "components": {
+            "minecraft:item_model": "age:fire_seed"
+          }
+        },
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": "#age:fireplace",
+                "state": {
+                  "lit": "false"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "function": "age:fire/use_seed"
+  }
+}

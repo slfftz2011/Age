@@ -1,0 +1,40 @@
+{
+  "display": {
+    "title": [
+      "",
+      {
+        "text": "科技:",
+        "color": "aqua",
+        "bold": true
+      },
+      " 陶之萌芽"
+    ],
+    "description": "在点燃的炉中烧成陶偶",
+    "icon": {
+      "id": "minecraft:clay_ball"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "parent": "age:old_stone_age/tech_bone_needle",
+  "criteria": {
+    "has_figurine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:prismarine_shard",
+            "components": {
+              "minecraft:item_model": "age:clay_figurine"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "function": "age:task/old_stone_age/tech/figurine"
+  }
+}

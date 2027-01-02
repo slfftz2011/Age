@@ -1,7 +1,7 @@
 # ===== 围剿：僵尸村民 x3（队伍共享）=====
 
 # 每位成员：懒记录基线并计算个人增量（进度只统计接任务之后的部分）
-execute as @a[team=old_stone_age] unless score @s zombie_villager_base matches .. run scoreboard players operation @s zombie_villager_base = @s zombie_villager_suppress
+execute as @a[team=old_stone_age] unless score @s zombie_villager_base matches -2147483648.. run scoreboard players operation @s zombie_villager_base = @s zombie_villager_suppress
 execute as @a[team=old_stone_age] run scoreboard players operation @s zombie_villager_delta = @s zombie_villager_suppress
 execute as @a[team=old_stone_age] run scoreboard players operation @s zombie_villager_delta -= @s zombie_villager_base
 

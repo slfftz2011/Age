@@ -1,0 +1,199 @@
+[
+  {
+    "id": "tech_fire_use",
+    "title": "火的利用",
+    "description": "取得火种后，点燃黏土炉或篝火",
+    "icon": {
+      "id": "minecraft:campfire"
+    },
+    "parent": "age:old_stone_age/phase_1",
+    "criteria": {
+      "complete": {
+        "trigger": "minecraft:impossible"
+      }
+    },
+    "rewards": {
+      "recipes": [
+        "age:crafting/torch_lit_from_seed"
+      ]
+    }
+  },
+  {
+    "id": "tech_fire_keep",
+    "title": "保存火种",
+    "description": "用火种合成第一支点燃的火把",
+    "icon": {
+      "id": "minecraft:torch"
+    },
+    "parent": "age:old_stone_age/tech_fire_use",
+    "criteria": {
+      "has_torch": {
+        "trigger": "minecraft:inventory_changed",
+        "conditions": {
+          "items": [
+            {
+              "items": "minecraft:nautilus_shell",
+              "components": {
+                "minecraft:item_model": "age:torch_lit"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "rewards": {
+      "recipes": [
+        "age:crafting/flint_and_steel"
+      ]
+    }
+  },
+  {
+    "id": "tech_fire_strike",
+    "title": "击石取火",
+    "description": "合成一把 1 耐久的燧石打火石",
+    "icon": {
+      "id": "minecraft:flint_and_steel"
+    },
+    "parent": "age:old_stone_age/tech_fire_keep",
+    "criteria": {
+      "has_strike": {
+        "trigger": "minecraft:inventory_changed",
+        "conditions": {
+          "items": [
+            {
+              "items": "minecraft:flint_and_steel",
+              "components": {
+                "minecraft:item_model": "age:strike"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "rewards": {}
+  },
+  {
+    "id": "tech_spear",
+    "title": "木矛",
+    "description": "合成一柄木矛",
+    "icon": {
+      "id": "minecraft:wooden_sword"
+    },
+    "parent": "age:old_stone_age/phase_2b",
+    "criteria": {
+      "has_spear": {
+        "trigger": "minecraft:inventory_changed",
+        "conditions": {
+          "items": [
+            {
+              "items": "minecraft:wooden_sword",
+              "components": {
+                "minecraft:item_model": "age:wooden_spear"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "rewards": {}
+  },
+  {
+    "id": "tech_bone_needle",
+    "title": "骨针",
+    "description": "磨制一根骨针",
+    "icon": {
+      "id": "minecraft:bone"
+    },
+    "parent": "age:old_stone_age/phase_2b",
+    "criteria": {
+      "has_needle": {
+        "trigger": "minecraft:inventory_changed",
+        "conditions": {
+          "items": [
+            {
+              "items": "minecraft:armadillo_scute",
+              "components": {
+                "minecraft:item_model": "age:bone_needle"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "rewards": {
+      "recipes": [
+        "minecraft:leather_helmet",
+        "minecraft:leather_chestplate",
+        "minecraft:leather_boots"
+      ]
+    }
+  },
+  {
+    "id": "tech_haft",
+    "title": "装柄",
+    "description": "打造一把装柄石器",
+    "icon": {
+      "id": "minecraft:stone_axe"
+    },
+    "parent": "age:old_stone_age/phase_2b",
+    "criteria": {
+      "has_haft": {
+        "trigger": "minecraft:inventory_changed",
+        "conditions": {
+          "items": [
+            {
+              "items": "minecraft:stone_axe",
+              "components": {
+                "minecraft:item_model": "age:hafted_chopper"
+              }
+            },
+            {
+              "items": "minecraft:stone_sword",
+              "components": {
+                "minecraft:item_model": "age:hafted_scraper"
+              }
+            },
+            {
+              "items": "minecraft:stone_sword",
+              "components": {
+                "minecraft:item_model": "age:hafted_point"
+              }
+            },
+            {
+              "items": "minecraft:stone_shovel",
+              "components": {
+                "minecraft:item_model": "age:hafted_engraver"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "rewards": {}
+  },
+  {
+    "id": "tech_figurine",
+    "title": "陶之萌芽",
+    "description": "在点燃的炉中烧成陶偶",
+    "icon": {
+      "id": "minecraft:clay_ball"
+    },
+    "parent": "age:old_stone_age/tech_bone_needle",
+    "criteria": {
+      "has_figurine": {
+        "trigger": "minecraft:inventory_changed",
+        "conditions": {
+          "items": [
+            {
+              "items": "minecraft:prismarine_shard",
+              "components": {
+                "minecraft:item_model": "age:clay_figurine"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "rewards": {}
+  }
+]

@@ -1,4 +1,4 @@
-execute unless score @s melon_base matches .. run scoreboard players operation @s melon_base = @s melon_craft
+execute unless score @s melon_base matches -2147483648.. run scoreboard players operation @s melon_base = @s melon_craft
 scoreboard players operation @s melon_delta = @s melon_craft
 scoreboard players operation @s melon_delta -= @s melon_base
 execute unless entity @s[tag=task_done] unless score @s melon_delta = @s melon_updata run title @s actionbar ["",{"text":"🔨 ","color":"#FFAA55"},{"text":"制作: 西瓜 ","color":"#FFAA55"},{"score":{"name":"@s","objective":"melon_delta"},"color":"gray"},{"text":"/4","color":"gray"}]

@@ -1,5 +1,5 @@
 # 黑名单配方锁定（由脚本生成）
-# 总数: 1431
+# 总数: 1419
 recipe take @s minecraft:acacia_boat
 recipe take @s minecraft:acacia_button
 recipe take @s minecraft:acacia_chest_boat
@@ -26,7 +26,6 @@ recipe take @s minecraft:anvil
 recipe take @s minecraft:armor_stand
 recipe take @s minecraft:arrow
 recipe take @s minecraft:baked_potato
-recipe take @s minecraft:baked_potato_from_campfire_cooking
 recipe take @s minecraft:baked_potato_from_smoking
 recipe take @s minecraft:bamboo_block
 recipe take @s minecraft:bamboo_button
@@ -220,25 +219,18 @@ recipe take @s minecraft:compass
 recipe take @s minecraft:composter
 recipe take @s minecraft:conduit
 recipe take @s minecraft:cooked_beef
-recipe take @s minecraft:cooked_beef_from_campfire_cooking
 recipe take @s minecraft:cooked_beef_from_smoking
 recipe take @s minecraft:cooked_chicken
-recipe take @s minecraft:cooked_chicken_from_campfire_cooking
 recipe take @s minecraft:cooked_chicken_from_smoking
 recipe take @s minecraft:cooked_cod
-recipe take @s minecraft:cooked_cod_from_campfire_cooking
 recipe take @s minecraft:cooked_cod_from_smoking
 recipe take @s minecraft:cooked_mutton
-recipe take @s minecraft:cooked_mutton_from_campfire_cooking
 recipe take @s minecraft:cooked_mutton_from_smoking
 recipe take @s minecraft:cooked_porkchop
-recipe take @s minecraft:cooked_porkchop_from_campfire_cooking
 recipe take @s minecraft:cooked_porkchop_from_smoking
 recipe take @s minecraft:cooked_rabbit
-recipe take @s minecraft:cooked_rabbit_from_campfire_cooking
 recipe take @s minecraft:cooked_rabbit_from_smoking
 recipe take @s minecraft:cooked_salmon
-recipe take @s minecraft:cooked_salmon_from_campfire_cooking
 recipe take @s minecraft:cooked_salmon_from_smoking
 recipe take @s minecraft:cookie
 recipe take @s minecraft:copper_axe
@@ -410,7 +402,6 @@ recipe take @s minecraft:dispenser
 recipe take @s minecraft:dried_ghast
 recipe take @s minecraft:dried_kelp
 recipe take @s minecraft:dried_kelp_block
-recipe take @s minecraft:dried_kelp_from_campfire_cooking
 recipe take @s minecraft:dried_kelp_from_smelting
 recipe take @s minecraft:dried_kelp_from_smoking
 recipe take @s minecraft:dropper
@@ -662,9 +653,6 @@ recipe take @s minecraft:lapis_lazuli_from_smelting_deepslate_lapis_ore
 recipe take @s minecraft:lapis_lazuli_from_smelting_lapis_ore
 recipe take @s minecraft:lead
 recipe take @s minecraft:leaf_litter
-recipe take @s minecraft:leather_boots
-recipe take @s minecraft:leather_chestplate
-recipe take @s minecraft:leather_helmet
 recipe take @s minecraft:leather_horse_armor
 recipe take @s minecraft:leather_leggings
 recipe take @s minecraft:lectern

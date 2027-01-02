@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "X": "minecraft:leather",
+    "N": "minecraft:armadillo_scute"
+  },
+  "pattern": [
+    "XNX",
+    "XXX",
+    "XXX"
+  ],
+  "result": {
+    "id": "minecraft:leather_chestplate",
+    "count": 1
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "display": {
+    "title": [
+      "",
+      {
+        "text": "科技:",
+        "color": "aqua",
+        "bold": true
+      },
+      " 木矛"
+    ],
+    "description": "合成一柄木矛",
+    "icon": {
+      "id": "minecraft:wooden_sword"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "parent": "age:old_stone_age/phase_2b",
+  "criteria": {
+    "has_spear": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:wooden_sword",
+            "components": {
+              "minecraft:item_model": "age:wooden_spear"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "function": "age:task/old_stone_age/tech/spear"
+  }
+}

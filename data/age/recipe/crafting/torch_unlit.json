@@ -1,0 +1,38 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "~": "minecraft:string",
+    "/": "minecraft:stick"
+  },
+  "pattern": [
+    "~",
+    "/"
+  ],
+  "result": {
+    "id": "minecraft:breeze_rod",
+    "count": 1,
+    "components": {
+      "minecraft:item_name": "未点燃火把",
+      "minecraft:custom_data": {
+        "from": "old_stone_age",
+        "special": 0
+      },
+      "minecraft:item_model": "age:torch_unlit",
+      "minecraft:lore": [
+        {
+          "text": "木棍缠上线头，等一个火种",
+          "color": "green"
+        },
+        [
+          "「通过",
+          {
+            "text": "旧石器时代",
+            "color": "#424529"
+          },
+          "途径获取」"
+        ]
+      ]
+    }
+  }
+}

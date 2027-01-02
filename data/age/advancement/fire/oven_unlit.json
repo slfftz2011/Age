@@ -1,0 +1,38 @@
+{
+  "criteria": {
+    "use": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft:porkchop",
+            "minecraft:beef",
+            "minecraft:mutton",
+            "minecraft:chicken",
+            "minecraft:rabbit",
+            "minecraft:cod",
+            "minecraft:salmon",
+            "minecraft:potato",
+            "minecraft:kelp"
+          ]
+        },
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": "minecraft:soul_campfire",
+                "state": {
+                  "lit": "false"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "function": "age:fire/oven_unlit"
+  }
+}

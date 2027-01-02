@@ -1,7 +1,7 @@
 # ===== 围剿：沼骸 x3（队伍共享）=====
 
 # 每位成员：懒记录基线并计算个人增量（进度只统计接任务之后的部分）
-execute as @a[team=old_stone_age] unless score @s bogged_base matches .. run scoreboard players operation @s bogged_base = @s bogged_suppress
+execute as @a[team=old_stone_age] unless score @s bogged_base matches -2147483648.. run scoreboard players operation @s bogged_base = @s bogged_suppress
 execute as @a[team=old_stone_age] run scoreboard players operation @s bogged_delta = @s bogged_suppress
 execute as @a[team=old_stone_age] run scoreboard players operation @s bogged_delta -= @s bogged_base
 

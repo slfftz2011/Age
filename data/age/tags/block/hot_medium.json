@@ -1,7 +1,5 @@
 {
-  "values": [
-    "minecraft:campfire",
-    "minecraft:soul_campfire",
-    "minecraft:magma_block"
-  ]
+    "values": [
+        "minecraft:magma_block"
+    ]
 }

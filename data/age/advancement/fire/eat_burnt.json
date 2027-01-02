@@ -1,0 +1,18 @@
+{
+  "criteria": {
+    "use": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "minecraft:coal",
+          "components": {
+            "minecraft:item_model": "age:burnt_food"
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "age:fire/eat_burnt"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "display": {
+    "title": [
+      "",
+      {
+        "text": "科技:",
+        "color": "aqua",
+        "bold": true
+      },
+      " 火的利用"
+    ],
+    "description": "取得火种后，点燃黏土炉或篝火",
+    "icon": {
+      "id": "minecraft:campfire"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "parent": "age:old_stone_age/phase_1",
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "function": "age:task/old_stone_age/tech/fire_use",
+    "recipes": [
+      "age:crafting/torch_lit_from_seed"
+    ]
+  }
+}

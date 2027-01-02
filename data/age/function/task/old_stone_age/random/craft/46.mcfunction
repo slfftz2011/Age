@@ -1,4 +1,4 @@
-execute unless score @s sandstone_base matches .. run scoreboard players operation @s sandstone_base = @s sandstone_craft
+execute unless score @s sandstone_base matches -2147483648.. run scoreboard players operation @s sandstone_base = @s sandstone_craft
 scoreboard players operation @s sandstone_delta = @s sandstone_craft
 scoreboard players operation @s sandstone_delta -= @s sandstone_base
 execute unless entity @s[tag=task_done] unless score @s sandstone_delta = @s sandstone_updata run title @s actionbar ["",{"text":"🔨 ","color":"#FFAA55"},{"text":"制作: 砂岩 ","color":"#FFAA55"},{"score":{"name":"@s","objective":"sandstone_delta"},"color":"gray"},{"text":"/16","color":"gray"}]

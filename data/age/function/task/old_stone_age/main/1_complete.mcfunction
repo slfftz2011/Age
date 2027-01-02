@@ -6,3 +6,4 @@ tellraw @a {text:"时代进度 +10! ",color:"#aaddaa"}
 advancement grant @s only age:old_stone_age/phase_2a_unlocker
 advancement grant @s only age:old_stone_age/phase_2b_unlocker
 advancement grant @s only age:old_stone_age/phase_2d_unlocker
+function age:fire/recipes_fire

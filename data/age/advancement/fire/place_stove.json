@@ -1,0 +1,18 @@
+{
+  "criteria": {
+    "use": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft:campfire",
+            "minecraft:soul_campfire"
+          ]
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "age:fire/strip_placed"
+  }
+}

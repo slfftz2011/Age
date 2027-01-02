@@ -1,4 +1,4 @@
-execute unless score @s cod_base matches .. run scoreboard players operation @s cod_base = @s cod_fish
+execute unless score @s cod_base matches -2147483648.. run scoreboard players operation @s cod_base = @s cod_fish
 scoreboard players operation @s cod_delta = @s cod_fish
 scoreboard players operation @s cod_delta -= @s cod_base
 execute unless entity @s[tag=task_done] unless score @s cod_delta = @s cod_updata run title @s actionbar ["",{"text":"🎣 ","color":"#55AAFF"},{"text":"捕获: 鳕鱼 ","color":"#55AAFF"},{"score":{"name":"@s","objective":"cod_delta"},"color":"gray"},{"text":"/5","color":"gray"}]

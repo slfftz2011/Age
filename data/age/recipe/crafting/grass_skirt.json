@@ -2,30 +2,41 @@
     "type": "crafting_shaped",
     "category": "equipment",
     "key": {
-        "*":"#minecraft:saplings",
-        "~":"minecraft:string"
+        "*": "#minecraft:saplings",
+        "~": "minecraft:string",
+        "N": "minecraft:armadillo_scute"
     },
     "pattern": [
-        " ~ ",
+        " ~N",
         "* *",
         "* *"
     ],
     "result": {
         "id": "minecraft:leather_leggings",
-        "components":{
+        "components": {
             "minecraft:item_name": "草裙",
             "minecraft:custom_data": {
                 "from": "old_stone_age",
                 "special": 0
             },
             "minecraft:lore": [
-                {"text":"几片树叶，不是为了遮住什么，而是展示羞耻","color":"green"},
-                ["「通过",{"text":"旧石器时代","color":"#424529"},"途径获取」"]
+                {
+                    "text": "几片树叶，不是为了遮住什么，而是展示羞耻",
+                    "color": "green"
+                },
+                [
+                    "「通过",
+                    {
+                        "text": "旧石器时代",
+                        "color": "#424529"
+                    },
+                    "途径获取」"
+                ]
             ],
             "minecraft:max_damage": 13,
-            "minecraft:equippable":{
-                "slot":"legs",
-                "asset_id":"age:grass_skirt"
+            "minecraft:equippable": {
+                "slot": "legs",
+                "asset_id": "age:grass_skirt"
             },
             "minecraft:item_model": "age:grass_skirt"
         }

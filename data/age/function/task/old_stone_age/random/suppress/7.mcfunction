@@ -1,7 +1,7 @@
 # ===== 围剿：僵尸 x5（队伍共享）=====
 
 # 每位成员：懒记录基线并计算个人增量（进度只统计接任务之后的部分）
-execute as @a[team=old_stone_age] unless score @s zombie_base matches .. run scoreboard players operation @s zombie_base = @s zombie_suppress
+execute as @a[team=old_stone_age] unless score @s zombie_base matches -2147483648.. run scoreboard players operation @s zombie_base = @s zombie_suppress
 execute as @a[team=old_stone_age] run scoreboard players operation @s zombie_delta = @s zombie_suppress
 execute as @a[team=old_stone_age] run scoreboard players operation @s zombie_delta -= @s zombie_base
 

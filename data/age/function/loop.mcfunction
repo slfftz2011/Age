@@ -14,6 +14,8 @@ scoreboard players add a gate4 1
 execute if score a gate4 matches 4.. run scoreboard players set a gate4 0
 scoreboard players add a gate10 1
 execute if score a gate10 matches 10.. run scoreboard players set a gate10 0
+scoreboard players add a gate20 1
+execute if score a gate20 matches 20.. run scoreboard players set a gate20 0
 
 
 # 新玩家加入
@@ -95,6 +97,8 @@ execute as @a if items entity @s container.* minecraft:glass_bottle[!item_model=
 execute as @a[team=old_stone_age] if items entity @s weapon.mainhand stone_axe[!custom_data={special:0b,from:"old_stone_age"}] run loot replace entity @s weapon.mainhand loot age:chopper
 execute as @a[team=old_stone_age] if items entity @s weapon.mainhand stone_sword[!custom_data={special:0b,from:"old_stone_age"}] run loot replace entity @s weapon.mainhand loot age:scraper
 execute as @a[team=old_stone_age] if items entity @s weapon.mainhand stone_shovel[!custom_data={special:0b,from:"old_stone_age"}] run loot replace entity @s weapon.mainhand loot age:engraver
+# 旧石器：清掉箱子/战利品里来的普通木剑（本包的木矛带 item_model，不受影响）
+execute as @a[team=old_stone_age] if items entity @s container.* minecraft:wooden_sword[!item_model="age:wooden_spear"] run clear @s minecraft:wooden_sword[!item_model="age:wooden_spear"]
 execute as @a[team=old_stone_age] if items entity @s container.* #age:ban/old_stone_age run function age:clear/old_stone_age
 execute as @a[team=old_stone_age] if items entity @s weapon.offhand #age:ban/old_stone_age run function age:clear/old_stone_age
 execute as @a[team=old_stone_age] if items entity @s armor.head #age:ban/old_stone_age run function age:clear/old_stone_age
@@ -108,10 +112,26 @@ execute as @a[team=old_stone_age] if items entity @s armor.feet #age:ban/old_sto
 execute if score a gate10 matches 5 run effect give @a[team=old_stone_age] unluck 5 9
 execute if score a gate10 matches 5 run effect clear @a[team=old_stone_age] hero_of_the_village
 execute if score a gate10 matches 5 run effect give @a[team=old_stone_age] hunger 5 1
-execute if score a gate10 matches 5 run effect give @a[team=old_stone_age] mining_fatigue 5 1
+execute if score a gate10 matches 5 run effect give @a[team=old_stone_age,tag=!tech_haft] mining_fatigue 5 1
+execute if score a gate10 matches 5 run effect give @a[team=old_stone_age,tag=tech_haft] mining_fatigue 5 0
 execute if score a gate10 matches 5 run effect give @a[team=old_stone_age] slowness 5 1
-execute if score a gate10 matches 5 run effect give @a[team=old_stone_age] weakness 5
+execute if score a gate10 matches 5 run effect give @a[team=old_stone_age,tag=!tech_spear] weakness 5
 
+
+
+# 火系统
+# 熔岩旁自动点燃未点燃的炉/篝火（每 10 tick 扫一次）
+execute if score a gate10 matches 1 as @a[team=old_stone_age] at @s run function age:fire/guard
+# 手持线潜行取火种（每 10 tick）
+execute if score a gate10 matches 1 as @a[team=old_stone_age] at @s run function age:fire/seed_tick
+# 未学会用火前仍吃不了熟食（每 10 tick）
+execute if score a gate10 matches 2 as @a[team=old_stone_age,tag=!tech_fire_use] run function age:clear/cooked_food
+# 炉烤计时（每 10 tick 推进）
+execute if score a gate10 matches 3 as @e[type=marker,tag=oven_cooking] at @s run function age:fire/cook_tick
+# 雷击点燃炉/篝火（逐 tick 检测，触发一次即打标）
+execute as @e[type=lightning_bolt,tag=!fire_struck] at @s run function age:fire/lightning_ignite
+# 火把燃烧（每秒推进 1 次）
+execute if score a gate20 matches 1 as @a[team=old_stone_age] at @s run function age:fire/torch_tick
 
 
 # 配方锁定（每 4 tick 执行一次）

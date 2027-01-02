@@ -1,92 +1,184 @@
 {
     "type": "minecraft:generic",
     "pools": [
-      {
-        "rolls": 1,
-        "bonus_rolls": 0,
-        "entries": [
-          {
-            "type": "minecraft:alternatives",
-            "children": [
-              {
-                "type": "minecraft:item",
-                "name": "minecraft:flint",
-                "conditions": [
-                  {
-                    "condition": "minecraft:table_bonus",
-                    "enchantment": "minecraft:fortune",
-                    "chances": [0.06, 0.10, 0.15, 0.21, 0.28]
-                  }
-                ]
-              },
-              {
-                "type": "minecraft:item",
-                "name": "minecraft:copper_nugget",
-                "conditions": [
-                  {
-                    "condition": "minecraft:table_bonus",
-                    "enchantment": "minecraft:fortune",
-                    "chances": [0.03, 0.035, 0.045, 0.065, 0.075]
-                  }
-                ]
-              },
-              {
-                "type": "minecraft:item",
-                "name": "minecraft:gold_nugget",
-                "conditions": [
-                  {
-                    "condition": "minecraft:table_bonus",
-                    "enchantment": "minecraft:fortune",
-                    "chances": [0.025, 0.033, 0.041, 0.049, 0.055]
-                  }
-                ]
-              },
-              {
-                "type": "minecraft:item",
-                "name": "minecraft:iron_nugget",
-                "conditions": [
-                  {
-                    "condition": "minecraft:table_bonus",
-                    "enchantment": "minecraft:fortune",
-                    "chances": [0.018, 0.022, 0.032, 0.041, 0.049]
-                  }
-                ]
-              },
-              {
-                "type": "minecraft:item",
-                "name": "minecraft:emerald",
-                "conditions": [
-                  { "condition": "minecraft:random_chance", "chance": 0.006 }
-                ]
-              },
-              {
-                "type": "minecraft:item",
-                "name": "minecraft:diamond",
-                "conditions": [
-                  { "condition": "minecraft:random_chance", "chance": 0.001 }
-                ]
-              },
-              {
-                "type": "minecraft:item",
-                "functions": [
-                    {
-                        "function": "set_custom_data",
-                        "tag": {
-                            "from": "old_stone_age",
-                            "special": 0
+        {
+            "rolls": 1,
+            "bonus_rolls": 0,
+            "entries": [
+                {
+                    "type": "minecraft:alternatives",
+                    "children": [
+                        {
+                            "type": "minecraft:item",
+                            "name": "minecraft:flint",
+                            "conditions": [
+                                {
+                                    "condition": "minecraft:table_bonus",
+                                    "enchantment": "minecraft:fortune",
+                                    "chances": [
+                                        0.06,
+                                        0.1,
+                                        0.15,
+                                        0.21,
+                                        0.28
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "type": "minecraft:item",
+                            "name": "minecraft:copper_nugget",
+                            "conditions": [
+                                {
+                                    "condition": "minecraft:table_bonus",
+                                    "enchantment": "minecraft:fortune",
+                                    "chances": [
+                                        0.03,
+                                        0.035,
+                                        0.045,
+                                        0.065,
+                                        0.075
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "type": "minecraft:item",
+                            "name": "minecraft:gold_nugget",
+                            "conditions": [
+                                {
+                                    "condition": "minecraft:table_bonus",
+                                    "enchantment": "minecraft:fortune",
+                                    "chances": [
+                                        0.025,
+                                        0.033,
+                                        0.041,
+                                        0.049,
+                                        0.055
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "type": "minecraft:item",
+                            "name": "minecraft:iron_nugget",
+                            "conditions": [
+                                {
+                                    "condition": "minecraft:table_bonus",
+                                    "enchantment": "minecraft:fortune",
+                                    "chances": [
+                                        0.018,
+                                        0.022,
+                                        0.032,
+                                        0.041,
+                                        0.049
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "type": "minecraft:item",
+                            "name": "minecraft:emerald",
+                            "conditions": [
+                                {
+                                    "condition": "minecraft:random_chance",
+                                    "chance": 0.006
+                                }
+                            ]
+                        },
+                        {
+                            "type": "minecraft:item",
+                            "name": "minecraft:diamond",
+                            "conditions": [
+                                {
+                                    "condition": "minecraft:random_chance",
+                                    "chance": 0.001
+                                }
+                            ]
+                        },
+                        {
+                            "type": "minecraft:item",
+                            "name": "minecraft:raw_gold",
+                            "functions": [
+                                {
+                                    "function": "minecraft:set_custom_data",
+                                    "tag": {
+                                        "from": "old_stone_age",
+                                        "special": 0
+                                    }
+                                },
+                                {
+                                    "function": "minecraft:set_name",
+                                    "name": {
+                                        "text": "黄铁矿",
+                                        "italic": false
+                                    },
+                                    "target": "item_name"
+                                },
+                                {
+                                    "function": "minecraft:set_lore",
+                                    "entity": "this",
+                                    "lore": [
+                                        {
+                                            "text": "敲击燧石能迸出火星",
+                                            "color": "green"
+                                        },
+                                        [
+                                            "「通过",
+                                            {
+                                                "text": "旧石器时代",
+                                                "color": "#424529"
+                                            },
+                                            "途径获取」"
+                                        ]
+                                    ],
+                                    "mode": "replace_all"
+                                },
+                                {
+                                    "function": "minecraft:set_components",
+                                    "components": {
+                                        "minecraft:item_model": "age:pyrite"
+                                    }
+                                }
+                            ],
+                            "conditions": [
+                                {
+                                    "condition": "minecraft:table_bonus",
+                                    "enchantment": "minecraft:fortune",
+                                    "chances": [
+                                        0.05,
+                                        0.065,
+                                        0.08,
+                                        0.11,
+                                        0.14
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "type": "minecraft:item",
+                            "functions": [
+                                {
+                                    "function": "set_custom_data",
+                                    "tag": {
+                                        "from": "old_stone_age",
+                                        "special": 0
+                                    }
+                                },
+                                {
+                                    "function": "set_name",
+                                    "name": {
+                                        "text": "燧石废料",
+                                        "color": "#424529"
+                                    },
+                                    "target": "item_name"
+                                }
+                            ],
+                            "name": "minecraft:echo_shard"
                         }
-                    },
-                    {
-                        "function": "set_name",
-                        "name": {"text":"燧石废料","color":"#424529"},
-                        "target":"item_name"
-                    }
-                ],
-                "name": "minecraft:echo_shard"
-              }
+                    ]
+                }
             ]
-          }
-        ]
-      }
+        }
     ]
-  }
+}

@@ -5,6 +5,14 @@ tellraw @s {text:"========== 更新日志 ==========",color:"gold"}
 tellraw @s [{text:"当前版本：",color:"gray"},{text:"Age @VERSION@",color:"yellow"}]
 tellraw @s {text:"",color:"white"}
 
+tellraw @s [{text:"[旧石器科技树]",color:"gold","bold":true},{text:"新增 7 个科技节点（进度自动达成 + tellraw 提示 + 时代惩罚减免）：",color:"white"}]
+tellraw @s {text:"  · 火线：火的利用（点燃黏土炉或篝火）→ 保存火种（600 秒火把）→ 击石取火（1 耐久燧石打火石）",color:"gray"}
+tellraw @s {text:"  · 木骨：木矛（伤害 5.5，攻击距离 +0.8）、骨针（一次性缝制皮甲/草裙，猎物掉骨）、装柄四器",color:"gray"}
+tellraw @s {text:"  · 陶：陶之萌芽（泥偶入炉烧成陶偶）",color:"gray"}
+tellraw @s {text:"  · 火种：手持线潜行靠近火源取得；炉=黏土炉（右键生食 5 秒熟、20 秒糊），篝=篝火（原版 30 秒烹饪）",color:"gray"}
+tellraw @s {text:"  · 惩罚减免：恐火/易碎减半、击石去恐火、木矛消羸弱、装柄降挖掘疲劳",color:"gray"}
+tellraw @s {text:"",color:"white"}
+
 tellraw @s [{text:"[旧石器内容]",color:"gold","bold":true},{text:"主线与挑战扩充：",color:"white"}]
 tellraw @s {text:"  · 主线新章：削木为碟 → 沙里淘金 → 饮泽（木碟、筛子与饮水）",color:"gray"}
 tellraw @s {text:"  · 主线新章：除秽（僵尸、蜘蛛、苦力怕 各击杀一只）",color:"gray"}

@@ -1,0 +1,63 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "minecraft:flint",
+    "minecraft:stick",
+    [
+      "minecraft:string",
+      "minecraft:honeycomb",
+      "minecraft:resin_clump"
+    ]
+  ],
+  "result": {
+    "id": "minecraft:stone_axe",
+    "count": 1,
+    "components": {
+      "minecraft:item_name": "装柄手斧",
+      "minecraft:custom_data": {
+        "from": "old_stone_age",
+        "special": 0
+      },
+      "minecraft:item_model": "age:hafted_chopper",
+      "minecraft:lore": [
+        {
+          "text": "石片绑上木柄与绑定结：比徒手更有力",
+          "color": "green"
+        },
+        [
+          "「通过",
+          {
+            "text": "旧石器时代",
+            "color": "#424529"
+          },
+          "途径获取」"
+        ]
+      ],
+      "minecraft:max_damage": 197,
+      "minecraft:max_stack_size": 1,
+      "minecraft:attribute_modifiers": [
+        {
+          "type": "minecraft:attack_damage",
+          "id": "age:hafted_chopper_damage",
+          "amount": 6.0,
+          "operation": "add_value",
+          "slot": "mainhand"
+        },
+        {
+          "type": "minecraft:attack_speed",
+          "id": "age:hafted_chopper_speed",
+          "amount": -3.0,
+          "operation": "add_value",
+          "slot": "mainhand"
+        },
+        {
+          "type": "minecraft:mining_efficiency",
+          "id": "age:hafted_chopper_eff",
+          "amount": 2.0,
+          "operation": "add_value"
+        }
+      ]
+    }
+  }
+}

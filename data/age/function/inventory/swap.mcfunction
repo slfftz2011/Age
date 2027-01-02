@@ -25,7 +25,7 @@ kill @e[type=minecraft:armor_stand,tag=age_swap_tmp]
 $execute if items entity @s $(from) * run tag @s add age_swap_run
 
 # 1) 源槽物品复制到临时实体
-$execute at @s if entity @s[tag=age_swap_run] run summon minecraft:armor_stand ~ ~ ~ {Tags:["age_swap_tmp"],Marker:1b,Invisible:1b,NoGravity:1b,Invulnerable:1b,Silent:1b}
+execute at @s if entity @s[tag=age_swap_run] run summon minecraft:armor_stand ~ ~ ~ {Tags:["age_swap_tmp"],Marker:1b,Invisible:1b,NoGravity:1b,Invulnerable:1b,Silent:1b}
 $execute if entity @s[tag=age_swap_run] run item replace entity @e[type=minecraft:armor_stand,tag=age_swap_tmp,limit=1] armor.head from entity @s $(from)
 
 # 2) 目标槽物品复制到源槽（覆盖原物品）
@@ -35,8 +35,8 @@ $execute if entity @s[tag=age_swap_run] run item replace entity @s $(from) from 
 $execute if entity @s[tag=age_swap_run] run item replace entity @s $(to) from entity @e[type=minecraft:armor_stand,tag=age_swap_tmp,limit=1] armor.head
 
 # 4) 清空中转实体并销毁
-$execute if entity @s[tag=age_swap_run] run item replace entity @e[type=minecraft:armor_stand,tag=age_swap_tmp,limit=1] armor.head with air
-$execute if entity @s[tag=age_swap_run] run kill @e[type=minecraft:armor_stand,tag=age_swap_tmp]
+execute if entity @s[tag=age_swap_run] run item replace entity @e[type=minecraft:armor_stand,tag=age_swap_tmp,limit=1] armor.head with air
+execute if entity @s[tag=age_swap_run] run kill @e[type=minecraft:armor_stand,tag=age_swap_tmp]
 
 # 5) 移除流程标记
-$execute if entity @s[tag=age_swap_run] run tag @s remove age_swap_run
+execute if entity @s[tag=age_swap_run] run tag @s remove age_swap_run

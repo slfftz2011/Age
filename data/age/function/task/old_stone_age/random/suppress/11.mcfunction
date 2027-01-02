@@ -1,7 +1,7 @@
 # ===== 围剿：流浪者 x5（队伍共享）=====
 
 # 每位成员：懒记录基线并计算个人增量（进度只统计接任务之后的部分）
-execute as @a[team=old_stone_age] unless score @s stray_base matches .. run scoreboard players operation @s stray_base = @s stray_suppress
+execute as @a[team=old_stone_age] unless score @s stray_base matches -2147483648.. run scoreboard players operation @s stray_base = @s stray_suppress
 execute as @a[team=old_stone_age] run scoreboard players operation @s stray_delta = @s stray_suppress
 execute as @a[team=old_stone_age] run scoreboard players operation @s stray_delta -= @s stray_base
 

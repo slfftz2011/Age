@@ -1,4 +1,4 @@
-execute unless score @s rabbit_base matches .. run scoreboard players operation @s rabbit_base = @s rabbit_hunt
+execute unless score @s rabbit_base matches -2147483648.. run scoreboard players operation @s rabbit_base = @s rabbit_hunt
 scoreboard players operation @s rabbit_delta = @s rabbit_hunt
 scoreboard players operation @s rabbit_delta -= @s rabbit_base
 execute unless entity @s[tag=task_done] unless score @s rabbit_delta = @s rabbit_updata run title @s actionbar ["",{"text":"🏹 ","color":"#CFCF5F"},{"text":"狩猎: 兔 ","color":"#CFCF5F"},{"score":{"name":"@s","objective":"rabbit_delta"},"color":"gray"},{"text":"/3","color":"gray"}]

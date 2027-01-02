@@ -1,4 +1,4 @@
-execute unless score @s stick_base matches .. run scoreboard players operation @s stick_base = @s stick_craft
+execute unless score @s stick_base matches -2147483648.. run scoreboard players operation @s stick_base = @s stick_craft
 scoreboard players operation @s stick_delta = @s stick_craft
 scoreboard players operation @s stick_delta -= @s stick_base
 execute unless entity @s[tag=task_done] unless score @s stick_delta = @s stick_updata run title @s actionbar ["",{"text":"🔨 ","color":"#FFAA55"},{"text":"制作: 木棍 ","color":"#FFAA55"},{"score":{"name":"@s","objective":"stick_delta"},"color":"gray"},{"text":"/8","color":"gray"}]
