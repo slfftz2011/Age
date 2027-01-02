@@ -17,7 +17,7 @@
 ### 功能特性
 
 #### 🏛️ 时代晋升系统
-- **14 个历史时代**：旧石器 → 中石器 → 新石器 → 铜器 → 青铜 → 铁器前期/中期/后期 → 蒸汽时代 1~5
+- **14 个历史时代**：旧石器 → 中石器 → 新石器 → 铜器 → 青铜 → 铁器前期/中期/后期 → 蒸汽时代 1~5 → 摩登时代
 - 每个时代拥有独立的队伍、Boss 栏和晋升阈值
 - 侧边栏显示“时代榜”
 
@@ -25,7 +25,7 @@
 - **环境温度**：基于 9 类生物群系标签（极寒/寒冷/温和/温暖/炎热/下界/末地/潮湿/极湿）计算基础温度
 - **天气修正**：晴天/下雨/雷暴影响体感温度，含天气持续计时器
 - **装备修正**：金属护甲（头盔/胸甲/护腿/靴子）影响体感温度
-- **热源/冷源检测**：自动检测玩家周围 3×3×3 范围内的热源/冷源方块，按距离衰减计算温度贡献
+- **热源/冷源检测**：自动检测玩家周围 7×7×7（半径 3 格）范围内的热源/冷源方块，按距离衰减计算温度贡献
 - **温度负面效果**：
   - 🔥 中暑（heatstroke）— 高温状态
   - 🔥 灼烧（scorch）— 极高温
@@ -44,16 +44,16 @@
 - 中暑与口渴值联动：脱水状态下中暑效果增强
 
 #### 📋 任务系统
-- **五类随机委托任务**：
-  - 狩猎（hunt）— 击杀 12 种怪物
+- **六类随机委托任务**：
+  - 狩猎（hunt）— 击杀 6 种动物
   - 捕获（fish）— 击杀 6 种鱼类
   - 食用（eat）— 消耗 17 种食物
   - 制作（craft）— 合成 6 种物品
   - 采掘（mine）— 挖掘 9 种方块
-  - 围剿（suppress）— 12 种排除逻辑
+  - 围剿（suppress）— 12 种敌对生物（队伍共享）
 - **主线任务**：旧石器时代 5 个阶段，含 track / unlock / complete 全套
 - **分支任务**：旧石器时代 3 条分支线
-- **进度树**：28 个进度文件构成完整旧石器时代进度树
+- **进度树**：旧石器时代 22 个主线/分支进度（另有 9 个配方解锁进度、6 个饮水进度）
 
 #### 🎒 背包锁定
 - 旧石器时代禁用高级物品，随时代晋升逐步解锁
@@ -130,7 +130,7 @@ MIT License
 ### Features
 
 #### 🏛️ Age Progression System
-- **14 Historical Ages**: Old Stone → Mid Stone → New Stone → Copper → Bronze → Pre-Iron → Mid-Iron → Late-Iron → Steam Ages 1~5
+- **14 Historical Ages**: Old Stone → Mid Stone → New Stone → Copper → Bronze → Pre-Iron → Mid-Iron → Late-Iron → Steam Ages 1~5 → Modern Age
 - Each age has its own team, bossbar, and progression threshold
 - Sidebar displays an "Age Board"
 
@@ -138,7 +138,7 @@ MIT License
 - **Environmental Temperature**: Based on 9 biome categories (freezing/cold/temperate/warm/hot/nether/end/humid/very_humid)
 - **Weather Modifiers**: Sunny/rain/thunder affects temperature, with weather duration timer
 - **Equipment Modifiers**: Metal armor (helmet/chestplate/leggings/boots) affects perceived temperature
-- **Heat/Cold Source Detection**: Automatically detects heat/cold source blocks within a 3×3×3 radius, with distance-based attenuation
+- **Heat/Cold Source Detection**: Automatically detects heat/cold source blocks within a 7×7×7 (radius 3) area, with distance-based attenuation
 - **Temperature Debuffs**:
   - 🔥 Heatstroke — High temperature
   - 🔥 Scorch — Extreme heat
@@ -157,16 +157,16 @@ MIT License
 - Heatstroke synergizes with thirst: dehydration amplifies heatstroke effects
 
 #### 📋 Task System
-- **5 Random Commission Types**:
-  - Hunt — Kill 12 monster types
+- **6 Random Commission Types**:
+  - Hunt — Kill 6 animal types
   - Fish — Catch 6 fish types
   - Eat — Consume 17 food types
   - Craft — Craft 6 item types
   - Mine — Mine 9 block types
-  - Suppress — 12 exclusion logics
+  - Suppress — 12 hostile mob types (team-shared)
 - **Main Quests**: Old Stone Age has 5 phases with track/unlock/complete functions
 - **Branch Quests**: 3 branch lines for the Old Stone Age
-- **Advancement Tree**: 28 advancement files forming a complete Old Stone Age tree
+- **Advancement Tree**: 22 Old Stone Age main/branch advancements (plus 9 recipe-unlock advances and 6 hydration advances)
 
 #### 🎒 Backpack Locking
 - Advanced items are disabled in the Old Stone Age and unlock as you progress
