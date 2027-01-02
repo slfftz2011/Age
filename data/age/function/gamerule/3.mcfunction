@@ -6,7 +6,7 @@ tellraw @s [{"text":"[口渴值系统] ","color":"gold","bold":true},{"text":"�
 
 tellraw @s [{"text":"[脱水负面效果] ","color":"gold","bold":true},{"text":"依次为 干旱 → 脱水 → 干燥 → 饥渴；脱水会显著放大中暑效果。","color":"white"}]
 
-tellraw @s [{"text":"[五类随机委托] ","color":"gold","bold":true},{"text":"狩猎、捕获、食用、制作、采掘。","color":"white"}]
+tellraw @s [{"text":"[六类随机委托] ","color":"gold","bold":true},{"text":"狩猎、捕获、食用、制作、采掘、围剿（队伍共享）。","color":"white"}]
 
 tellraw @s [{"text":"[主线任务] ","color":"gold","bold":true},{"text":"每个时代包含多个阶段，流程为 追踪 → 解锁 → 完成；完成主线可大幅推进时代。","color":"white"}]
 
