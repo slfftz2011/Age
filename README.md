@@ -66,9 +66,11 @@
 
 | 文件 | 类型 | 说明 |
 |------|------|------|
-| `Age-Data-*-generic.zip` | 数据包·通用版 | 已移除 `data/c/`，纯原版可用 |
-| `Age-Data-*-compat.zip` | 数据包·兼容版 | 保留 `data/c/`，需 Fabric API / NeoForge |
+| `Age-Data-*-generic.zip` | 数据包·通用版 | 已移除 `data/c/`，需 Fabric API / NeoForge |
+| `Age-Data-*-compat.zip` | 数据包·兼容版 | 保留 `data/c/`，纯原版可用 |
 | `Age-Assets-*.zip` | 资源包 | 自定义材质、模型、音效 |
+
+> `#c` 是跨加载器通用标签规范：Fabric / NeoForge 内置，原版与 Forge 没有，因此**原版 / Forge 玩家请下载 `compat` 版**（自带 `data/c/`），Fabric / NeoForge 玩家使用 `generic` 版即可。
 
 > ⚠️ **注意**：预发布版本未经充分测试，不保证可用性。请谨慎使用。[reference:1]
 
@@ -177,9 +179,11 @@ Pre-release builds are generated **daily** via GitHub Actions[reference:2]. Each
 
 | File | Type | Description |
 |------|------|-------------|
-| `Age-Data-*-generic.zip` | Datapack · Generic | `data/c/` removed, works in vanilla |
-| `Age-Data-*-compat.zip` | Datapack · Compat | Retains `data/c/`, requires Fabric API / NeoForge |
+| `Age-Data-*-generic.zip` | Datapack · Generic | `data/c/` removed, requires Fabric API / NeoForge |
+| `Age-Data-*-compat.zip` | Datapack · Compat | Retains `data/c/`, works in vanilla |
 | `Age-Assets-*.zip` | Resource Pack | Custom textures, models, sounds |
+
+> `#c` is a cross-loader convention tag namespace: bundled in Fabric / NeoForge but not in vanilla or Forge. **Vanilla / Forge players should download `compat`** (which includes `data/c/`); Fabric / NeoForge players can use `generic`.
 
 > ⚠️ **Note**: Pre-release builds are not fully tested and may not work as expected. Use with caution.[reference:3]
 
