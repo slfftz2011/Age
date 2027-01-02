@@ -1,6 +1,3 @@
-# 构建产物（pack.py 输出到 output/）
-output/
-
 # Python
 __pycache__/
 *.py[cod]
