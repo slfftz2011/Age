@@ -115,7 +115,7 @@ CI 工作流：
 
 ### 许可证
 
-MIT License
+本项目采用 **MIT License** 开源，完整条款见仓库根目录的 [LICENSE](LICENSE) 文件。
 
 ---
 
@@ -228,4 +228,4 @@ CI Workflows:
 
 ### License
 
-MIT License
+Released under the **MIT License**. See the [LICENSE](LICENSE) file in the repository root for the full text.
