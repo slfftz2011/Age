@@ -104,12 +104,13 @@ execute as @a[team=old_stone_age] if items entity @s armor.feet #age:ban/old_sto
 
 
 # 效果给予
-effect give @a[team=old_stone_age] unluck 5 9
-effect clear @a[team=old_stone_age] hero_of_the_village
-effect give @a[team=old_stone_age] hunger 5 1
-effect give @a[team=old_stone_age] mining_fatigue 5 1
-effect give @a[team=old_stone_age] slowness 5 1
-effect give @a[team=old_stone_age] weakness 5
+# 负面效果（时长 5s，每 0.5s 重刷一次即可）
+execute if score a gate10 matches 5 run effect give @a[team=old_stone_age] unluck 5 9
+execute if score a gate10 matches 5 run effect clear @a[team=old_stone_age] hero_of_the_village
+execute if score a gate10 matches 5 run effect give @a[team=old_stone_age] hunger 5 1
+execute if score a gate10 matches 5 run effect give @a[team=old_stone_age] mining_fatigue 5 1
+execute if score a gate10 matches 5 run effect give @a[team=old_stone_age] slowness 5 1
+execute if score a gate10 matches 5 run effect give @a[team=old_stone_age] weakness 5
 
 
 
@@ -127,8 +128,10 @@ execute as @a[tag=task_old_stone_4a_tracking] run function age:task/old_stone_ag
 execute as @a if score @s task_old_stone_a_done matches 1 if score @s task_old_stone_b_done matches 1 run function age:task/old_stone_age/main/done
 
 # 背包禁用
-execute as @a[team=old_stone_age] run function age:bplock/old_stone_age
-kill @e[type=item,nbt={Item:{id:"minecraft:barrier"}}]
+# 背包禁用（每 4 tick 执行一次；清除保留槽屏障/条件写锁定槽屏障）
+execute if score a gate4 matches 2 as @a[team=old_stone_age] run function age:bplock/old_stone_age
+# 清理玩家附近掉落的锁定屏障（每 4 tick；屏障掉落物只可能产生于玩家附近）
+execute if score a gate4 matches 3 as @a[team=old_stone_age] at @s run kill @e[type=item,distance=..16,nbt={Item:{id:"minecraft:barrier"}}]
 
 # 状态更新
 execute as @a run function age:state/update
@@ -141,8 +144,8 @@ execute if score #state time matches 32.. run function age:state/show
 # 检测旧石器玩家是否看向容器，如果是则锁定（每 10 tick 执行一次）
 execute if score a gate10 matches 1 as @a[team=old_stone_age] at @s run function age:container/unlock_radius
 execute as @a[team=old_stone_age] at @s anchored eyes run function age:container/lock_sight
-# 破坏旧石器玩家周围红石方块
-execute as @a[team=old_stone_age] at @s run fill ~-2 ~-2 ~-2 ~2 ~2 ~2 air replace #age:redstone_blocks destroy
+# 破坏旧石器玩家周围红石方块（每 4 tick）
+execute if score a gate4 matches 0 as @a[team=old_stone_age] at @s run fill ~-2 ~-2 ~-2 ~2 ~2 ~2 air replace #age:redstone_blocks destroy
 # QTE
 execute as @a[tag=!in_qte] run function age:qte/old_stone_age/try_trigger
 execute as @a[tag=in_qte,tag=qte_waiting] run function age:qte/old_stone_age/wait_tick
