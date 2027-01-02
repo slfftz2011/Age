@@ -1,9 +1,9 @@
 # ===== 食物 / 药水修正（不含装备） =====
 
 # 药水
-execute if score @s temperature > 22 temperaturec if score @s potion_cooling matches 1 run scoreboard players remove @s temperature 12
-execute if score @s temperature > 11 temperaturec if score @s potion_cooling matches 1 run scoreboard players remove @s temperature 8
-execute if score @s temperature <= 11 temperaturec if score @s potion_cooling matches 1 run scoreboard players remove @s temperature 4
+execute if score @s temperature matches 23.. if score @s potion_cooling matches 1 run scoreboard players remove @s temperature 12
+execute if score @s temperature matches 12..22 if score @s potion_cooling matches 1 run scoreboard players remove @s temperature 8
+execute if score @s temperature matches ..11 if score @s potion_cooling matches 1 run scoreboard players remove @s temperature 4
 execute if score @s potion_cooling matches 1 run scoreboard players reset @s potion_cooling
 
 # 甜菜汤
